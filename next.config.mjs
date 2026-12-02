@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  transpilePackages: ["three"],
+  images: {
+    unoptimized: false,
+  },
 };
 
 export default nextConfig;

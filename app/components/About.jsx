@@ -1,266 +1,141 @@
 "use client";
 
 import React from "react";
-import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import Chip from "@mui/material/Chip";
-import Divider from "@mui/material/Divider";
-import CodeIcon from "@mui/icons-material/Code";
-import SchoolIcon from "@mui/icons-material/School";
-import StarIcon from "@mui/icons-material/Star";
-import LightbulbIcon from "@mui/icons-material/Lightbulb";
-import ScrollReveal from "./ScrollReveal";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { GraduationCap, Code2, Sparkles, Download } from "lucide-react";
+import SectionHeading from "./ui/SectionHeading";
+import TiltCard from "./ui/TiltCard";
+import { personalInfo } from "@/data/portfolio";
 
 export default function About() {
-  const strengths = [
-    "Leadership",
-    "Teamwork",
-    "Communication",
-    "Adaptability",
-    "Time Management",
-    "Architectural Efficiency",
-    "Optimized & Well-Documented Code",
-    "Problem Solving",
-  ];
-
-  const interests = [
-    "Full-Stack Web Development",
-    "MERN Stack Architecture",
-    "Frontend-Backend Integration",
-    "Real-time Applications",
-    "Database Engineering",
-    "Clean Code Practices",
-  ];
-
   return (
-    <Box
+    <section
       id="about"
-      sx={{
-        py: { xs: 10, md: 14 },
-        backgroundColor: "transparent",
-        borderTop: "1px solid rgba(0, 212, 199, 0.05)",
-      }}
+      className="relative border-t border-white/5 py-24 sm:py-28"
     >
-      <Container maxWidth="lg">
-        {/* Section Title with ScrollReveal */}
-        <ScrollReveal>
-          <Box sx={{ textAlign: "center", mb: 8 }}>
-            <Typography
-              variant="h3"
-              component="h2"
-              sx={{
-                fontFamily: "var(--font-outfit)",
-                fontWeight: 800,
-                color: "text.primary",
-                mb: 2,
-                position: "relative",
-                display: "inline-block",
-              }}
-            >
-              About Me
-              <Box
-                sx={{
-                  width: "60px",
-                  height: "4px",
-                  backgroundColor: "primary.main",
-                  borderRadius: "2px",
-                  margin: "8px auto 0",
-                  boxShadow: "0 0 10px rgba(0, 212, 199, 0.5)",
-                }}
-              />
-            </Typography>
-            <Typography
-              variant="body1"
-              sx={{ color: "text.secondary", maxWidth: "600px", mx: "auto", mt: 2 }}
-            >
-              Get to know my professional journey, academic background, and core strengths.
-            </Typography>
-          </Box>
-        </ScrollReveal>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="About Me"
+          title="Engineering Scalable Web Experiences"
+          subtitle="Bridging clean frontend craft with reliable backend architecture."
+        />
 
-        <Grid container spacing={5}>
-          {/* Left Column: Brief Summary & Quick Facts */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <ScrollReveal delay={100} distance={25}>
-              <Typography
-                variant="h5"
-                sx={{
-                  fontFamily: "var(--font-outfit)",
-                  fontWeight: 700,
-                  color: "primary.main",
-                  mb: 3,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 1,
-                }}
-              >
-                <CodeIcon /> Career Objective & Bio
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{ color: "text.secondary", mb: 3, lineHeight: 1.8 }}
-              >
-                Innovative Computer Science Engineering graduate specializing solely in MERN stack development with a passion for architectural efficiency. Highly skilled in engineering full-stack web applications by leveraging MongoDB, Express.js, React.js, and Node.js to bridge the gap between user-centric frontends and robust backend logic.
-              </Typography>
-              <Typography
-                variant="body1"
-                sx={{ color: "text.secondary", mb: 4, lineHeight: 1.8 }}
-              >
-                Demonstrated strong problem-solving capabilities through the successful development of real-time web applications and hands-on projects. Focused on writing optimized, well-documented code and eager to deploy modern web solutions in a collaborative enterprise ecosystem.
-              </Typography>
-
-              {/* Quick Education Card */}
-              <Paper
-                sx={{
-                  p: 3,
-                  backgroundColor: "rgba(11, 23, 40, 0.65)",
-                  backgroundImage:
-                    "linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 212, 199, 0.01) 100%)",
-                  border: "1px solid rgba(255, 255, 255, 0.06)",
-                  borderRadius: 3,
-                  backdropFilter: "blur(12px)",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    borderColor: "rgba(0, 212, 199, 0.35)",
-                    boxShadow: "0 8px 24px rgba(0, 212, 199, 0.1)",
-                    transform: "translateY(-2px)",
-                  },
-                }}
-              >
-                <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-                  <Box
-                    sx={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: "50%",
-                      backgroundColor: "rgba(0, 212, 199, 0.1)",
-                      border: "1px solid rgba(0, 212, 199, 0.2)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "primary.main",
-                    }}
-                  >
-                    <SchoolIcon />
-                  </Box>
-                  <Box>
-                    <Typography
-                      variant="h6"
-                      sx={{
-                        fontFamily: "var(--font-outfit)",
-                        fontWeight: 700,
-                        color: "text.primary",
-                        fontSize: "1rem",
-                      }}
-                    >
-                      Bachelor of Engineering
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                      Computer Science and Engineering
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: "primary.main", fontWeight: 600 }}>
-                      Ponjesly College of Engineering | CGPA: 8.0
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Paper>
-            </ScrollReveal>
-          </Grid>
-
-          {/* Right Column: Interests & Strengths */}
-          <Grid size={{ xs: 12, md: 6 }}>
-            <ScrollReveal delay={200} distance={25}>
-              {/* Strengths */}
-              <Box sx={{ mb: 4 }}>
-                <Typography
-                  variant="h5"
-                  sx={{
-                    fontFamily: "var(--font-outfit)",
-                    fontWeight: 700,
-                    color: "primary.main",
-                    mb: 3,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <StarIcon /> Key Strengths
-                </Typography>
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
-                  {strengths.map((strength) => (
-                    <Chip
-                      key={strength}
-                      label={strength}
-                      variant="outlined"
-                      sx={{
-                        borderColor: "rgba(0, 212, 199, 0.2)",
-                        color: "text.primary",
-                        backgroundColor: "rgba(0, 212, 199, 0.03)",
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                          borderColor: "primary.main",
-                          backgroundColor: "rgba(0, 212, 199, 0.1)",
-                          transform: "translateY(-2px)",
-                        },
-                      }}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left: Profile Card with 3D Tilt */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5"
+          >
+            <TiltCard maxTilt={7} className="glass-card overflow-hidden rounded-3xl p-6 sm:p-8">
+              <div className="flex flex-col items-center text-center">
+                <div className="relative mb-6 rounded-full bg-gradient-to-tr from-[#00f5d4] via-sky-400 to-[#8b5cf6] p-[3px] shadow-[0_0_40px_rgba(0,245,212,0.28)]">
+                  <div className="relative h-48 w-48 overflow-hidden rounded-full bg-[#050816] sm:h-56 sm:w-56">
+                    <Image
+                      src={personalInfo.profileImage}
+                      alt={personalInfo.name}
+                      fill
+                      sizes="(max-width: 640px) 192px, 224px"
+                      className="object-cover"
+                      priority
                     />
+                  </div>
+                </div>
+
+                <h3 className="text-2xl font-bold text-slate-50">
+                  {personalInfo.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-[#00f5d4]">
+                  {personalInfo.role}
+                </p>
+
+                <div className="mt-6 grid w-full grid-cols-2 gap-3 text-left">
+                  {personalInfo.highlights.map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-3"
+                    >
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        {item.label}
+                      </p>
+                      <p className="mt-1 text-xs font-bold text-slate-100 sm:text-sm">
+                        {item.value}
+                      </p>
+                    </div>
                   ))}
-                </Box>
-              </Box>
+                </div>
 
-              <Divider sx={{ my: 4, borderColor: "rgba(255, 255, 255, 0.06)" }} />
-
-              {/* Developer Interests */}
-              <Box>
-                <Typography
-                  variant="h5"
-                  sx={{
-                    fontFamily: "var(--font-outfit)",
-                    fontWeight: 700,
-                    color: "primary.main",
-                    mb: 3,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
+                <a
+                  href={personalInfo.resumePath}
+                  download={personalInfo.resumeFileName}
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-[#00f5d4] transition hover:bg-cyan-400/20"
                 >
-                  <LightbulbIcon /> Developer Interests
-                </Typography>
-                <Grid container spacing={2}>
-                  {interests.map((interest) => (
-                    <Grid size={{ xs: 12, sm: 6 }} key={interest}>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 1.5,
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            width: 8,
-                            height: 8,
-                            borderRadius: "50%",
-                            backgroundColor: "primary.main",
-                            boxShadow: "0 0 6px rgba(0, 212, 199, 0.6)",
-                          }}
-                        />
-                        <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                          {interest}
-                        </Typography>
-                      </Box>
-                    </Grid>
-                  ))}
-                </Grid>
-              </Box>
-            </ScrollReveal>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+                  <Download className="h-4 w-4" />
+                  Download Resume PDF
+                </a>
+              </div>
+            </TiltCard>
+          </motion.div>
+
+          {/* Right: Bio, Academic Badge & Strengths */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+            className="space-y-7 lg:col-span-7"
+          >
+            <div className="glass-card rounded-3xl p-6 sm:p-8">
+              <div className="mb-4 flex items-center gap-2.5 text-lg font-bold text-slate-50">
+                <Code2 className="h-5 w-5 text-[#00f5d4]" />
+                <span>Career Objective &amp; Bio</span>
+              </div>
+              <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {personalInfo.aboutParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            {/* Academic Snapshot */}
+            <div className="glass-card flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/15 text-purple-300">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <div>
+                <h4 className="text-base font-bold text-slate-100">
+                  Bachelor of Engineering — Computer Science &amp; Engineering
+                </h4>
+                <p className="text-sm text-slate-400">
+                  Ponjesly College of Engineering • 2022 – 2026 •{" "}
+                  <span className="font-semibold text-[#00f5d4]">CGPA: 8.0</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Key Strengths */}
+            <div>
+              <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
+                <Sparkles className="h-4 w-4 text-[#00f5d4]" />
+                Core Strengths
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                {personalInfo.strengths.map((strength) => (
+                  <span
+                    key={strength}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-[#00f5d4] sm:text-sm"
+                  >
+                    {strength}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
   );
 }

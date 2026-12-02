@@ -1,194 +1,159 @@
 "use client";
 
-import React from "react";
-import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
-import Stack from "@mui/material/Stack";
-import StorageIcon from "@mui/icons-material/Storage";
-import CodeIcon from "@mui/icons-material/Code";
-import IntegrationInstructionsIcon from "@mui/icons-material/IntegrationInstructions";
-import ConstructionIcon from "@mui/icons-material/Construction";
-import GroupsIcon from "@mui/icons-material/Groups";
-import ScrollReveal from "./ScrollReveal";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Layers, Server, Database, Wrench } from "lucide-react";
+import SectionHeading from "./ui/SectionHeading";
+import TiltCard from "./ui/TiltCard";
+import { skillCategories } from "@/data/portfolio";
+
+const categoryIcons = {
+  frontend: Layers,
+  backend: Server,
+  databases: Database,
+  tools: Wrench,
+};
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Programming Languages",
-      icon: <CodeIcon sx={{ color: "primary.main", fontSize: "2rem" }} />,
-      skills: ["JavaScript", "Python", "SQL"],
-    },
-    {
-      title: "Frameworks & Libraries",
-      icon: <IntegrationInstructionsIcon sx={{ color: "primary.main", fontSize: "2rem" }} />,
-      skills: ["React.js", "Node.js", "Express.js", "mui (Material UI)", "Tailwind CSS"],
-    },
-    {
-      title: "Databases",
-      icon: <StorageIcon sx={{ color: "primary.main", fontSize: "2rem" }} />,
-      skills: ["MongoDB", "MySQL"],
-    },
-    {
-      title: "Tools & Platforms",
-      icon: <ConstructionIcon sx={{ color: "primary.main", fontSize: "2rem" }} />,
-      skills: [
-        "VS Code",
-        "AntiGravity AI",
-        "GitHub",
-        "Postman",
-        "AI Assistants (ChatGPT, Gemini, Claude)",
-      ],
-    },
-    {
-      title: "Soft Skills",
-      icon: <GroupsIcon sx={{ color: "primary.main", fontSize: "2rem" }} />,
-      skills: [
-        "Leadership",
-        "Teamwork",
-        "Communication",
-        "Adaptability",
-        "Time Management",
-      ],
-    },
-  ];
+  const [selectedTab, setSelectedTab] = useState("all");
+
+  const visibleCategories =
+    selectedTab === "all"
+      ? skillCategories
+      : skillCategories.filter((cat) => cat.id === selectedTab);
 
   return (
-    <Box
+    <section
       id="skills"
-      sx={{
-        py: { xs: 10, md: 14 },
-        backgroundColor: "transparent",
-        borderTop: "1px solid rgba(0, 212, 199, 0.05)",
-        borderBottom: "1px solid rgba(0, 212, 199, 0.05)",
-      }}
+      className="relative border-t border-white/5 py-24 sm:py-28"
     >
-      <Container maxWidth="lg">
-        {/* Section Title with ScrollReveal */}
-        <ScrollReveal>
-          <Box sx={{ textAlign: "center", mb: 8 }}>
-            <Typography
-              variant="h3"
-              component="h2"
-              sx={{
-                fontFamily: "var(--font-outfit)",
-                fontWeight: 800,
-                color: "text.primary",
-                mb: 2,
-                position: "relative",
-                display: "inline-block",
-              }}
-            >
-              Technical & Professional Skills
-              <Box
-                sx={{
-                  width: "60px",
-                  height: "4px",
-                  backgroundColor: "primary.main",
-                  borderRadius: "2px",
-                  margin: "8px auto 0",
-                  boxShadow: "0 0 10px rgba(0, 212, 199, 0.5)",
-                }}
-              />
-            </Typography>
-            <Typography
-              variant="body1"
-              sx={{ color: "text.secondary", maxWidth: "600px", mx: "auto", mt: 2 }}
-            >
-              A comprehensive breakdown of my programming languages, frameworks, databases, developer tools, and core competencies.
-            </Typography>
-          </Box>
-        </ScrollReveal>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Tech Stack"
+          title="Interactive Skills & Capabilities"
+          subtitle="Explore my core technologies across Frontend, Backend, Databases, and Developer Tools."
+        />
 
-        {/* Skills Grid with Staggered ScrollReveal */}
-        <Grid container spacing={3.5} sx={{ justifyContent: "center" }}>
-          {skillCategories.map((category, index) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
-              <ScrollReveal delay={index * 100} distance={20} sx={{ height: "100%" }}>
-                <Card
-                  sx={{
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    backgroundColor: "rgba(11, 23, 40, 0.7)",
-                    backgroundImage:
-                      "linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 212, 199, 0.01) 100%)",
-                    border: "1px solid rgba(255, 255, 255, 0.06)",
-                    borderRadius: 3.5,
-                    backdropFilter: "blur(12px)",
-                    transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
-                    "&:hover": {
-                      transform: "translateY(-5px)",
-                      borderColor: "rgba(0, 212, 199, 0.35)",
-                      boxShadow: "0 14px 35px rgba(0, 212, 199, 0.1)",
-                    },
-                  }}
+        {/* Category Filter Tabs */}
+        <div className="mb-12 flex flex-wrap items-center justify-center gap-2.5">
+          {[
+            { id: "all", label: "All Stacks" },
+            ...skillCategories.map((c) => ({ id: c.id, label: c.label })),
+          ].map((tab) => {
+            const active = selectedTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSelectedTab(tab.id)}
+                className={`relative cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${
+                  active
+                    ? "text-[#050816]"
+                    : "border border-white/10 bg-white/[0.03] text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="skills-tab-pill"
+                    transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#00f5d4] to-sky-400 shadow-[0_0_20px_rgba(0,245,212,0.4)]"
+                  />
+                )}
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 3D Tilt Category Cards */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category, idx) => {
+              const Icon = categoryIcons[category.id] || Layers;
+              const isCyan = category.accent === "cyan";
+
+              return (
+                <motion.div
+                  key={category.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
                 >
-                  <CardContent sx={{ flexGrow: 1, p: 4 }}>
-                    <Stack direction="row" spacing={2} sx={{ alignItems: "center", mb: 3 }}>
-                      <Box
-                        sx={{
-                          width: 48,
-                          height: 48,
-                          borderRadius: 2,
-                          backgroundColor: "rgba(0, 212, 199, 0.08)",
-                          border: "1px solid rgba(0, 212, 199, 0.2)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          boxShadow: "0 0 15px rgba(0, 212, 199, 0.1)",
-                        }}
-                      >
-                        {category.icon}
-                      </Box>
-                      <Typography
-                        variant="h6"
-                        component="h3"
-                        sx={{
-                          fontFamily: "var(--font-outfit)",
-                          fontWeight: 700,
-                          color: "text.primary",
-                          fontSize: "1.15rem",
-                        }}
-                      >
-                        {category.title}
-                      </Typography>
-                    </Stack>
+                  <TiltCard
+                    maxTilt={6}
+                    className="glass-card rounded-3xl p-6 sm:p-8"
+                  >
+                    <div className="mb-6 flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${
+                            isCyan
+                              ? "border-cyan-400/30 bg-cyan-400/10 text-[#00f5d4]"
+                              : "border-purple-400/30 bg-purple-500/15 text-purple-300"
+                          }`}
+                        >
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-bold text-slate-50">
+                            {category.label}
+                          </h3>
+                          <p className="text-xs text-slate-400 sm:text-sm">
+                            {category.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
 
-                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                      {category.skills.map((skill, skillIdx) => (
-                        <Chip
-                          key={skillIdx}
-                          label={skill}
-                          sx={{
-                            backgroundColor: "rgba(0, 212, 199, 0.04)",
-                            color: "text.primary",
-                            fontWeight: 500,
-                            border: "1px solid rgba(0, 212, 199, 0.12)",
-                            fontSize: "0.85rem",
-                            transition: "all 0.25s ease",
-                            "&:hover": {
-                              backgroundColor: "primary.main",
-                              color: "background.default",
-                              borderColor: "primary.main",
-                              transform: "translateY(-2px)",
-                              boxShadow: "0 4px 12px rgba(0, 212, 199, 0.3)",
-                            },
-                          }}
-                        />
+                    {/* Interactive Skill Badges Grid */}
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {category.skills.map((skill, sIdx) => (
+                        <motion.div
+                          key={skill.name}
+                          whileHover={{ y: -3, scale: 1.015 }}
+                          transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                          className="group rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 transition-colors hover:border-cyan-400/35 hover:bg-white/[0.06]"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-semibold text-slate-100 group-hover:text-[#00f5d4]">
+                              {skill.name}
+                            </span>
+                            <span className="rounded-md border border-white/10 bg-[#050816]/70 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                              {skill.tag}
+                            </span>
+                          </div>
+                          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: skill.level }}
+                              viewport={{ once: true, amount: 0.4 }}
+                              transition={{
+                                duration: 0.85,
+                                delay: sIdx * 0.06,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className={`h-full rounded-full ${
+                                isCyan
+                                  ? "bg-gradient-to-r from-[#00f5d4] to-sky-400"
+                                  : "bg-gradient-to-r from-[#8b5cf6] to-[#00f5d4]"
+                              }`}
+                            />
+                          </div>
+                        </motion.div>
                       ))}
-                    </Box>
-                  </CardContent>
-                </Card>
-              </ScrollReveal>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-    </Box>
+                    </div>
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
   );
 }

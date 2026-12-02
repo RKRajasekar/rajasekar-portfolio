@@ -1,9 +1,7 @@
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
-import { ThemeProvider } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
-import theme from "./theme";
+import ScrollProgress from "./components/ui/ScrollProgress";
+import CursorGlow from "./components/ui/CursorGlow";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,35 +15,71 @@ const outfit = Outfit({
   variable: "--font-outfit",
 });
 
+const siteUrl = "https://rajasekar-portfolio-three.vercel.app";
+
 export const metadata = {
-  title: "Rajasekar RK | MERN Full Stack Developer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Rajasekar RK | MERN Full Stack Developer & 3D Web Designer",
+    template: "%s | Rajasekar RK",
+  },
   description:
-    "Professional Developer Portfolio of Rajasekar RK, a highly skilled MERN Full Stack Developer specializing in MongoDB, Express.js, React.js, and Node.js. Check out my skills, projects, and work experience.",
+    "Interactive 3D Developer Portfolio of Rajasekar RK — MERN Full Stack Developer specializing in React.js, Next.js, Node.js, Express, MongoDB, PostgreSQL, and Three.js.",
   keywords: [
     "Rajasekar RK",
-    "MERN Stack Developer",
-    "Full Stack Developer",
+    "MERN Full Stack Developer",
+    "Next.js Developer",
     "React.js Developer",
-    "Node.js Developer",
-    "Web Developer Portfolio",
+    "Three.js Portfolio",
+    "Full Stack Web Developer",
+    "Nagercoil",
     "Ponjesly College of Engineering",
   ],
-  authors: [{ name: "Rajasekar RK" }],
+  authors: [{ name: "Rajasekar RK", url: siteUrl }],
+  creator: "Rajasekar RK",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    title: "Rajasekar RK | MERN Full Stack Developer & 3D Web Designer",
+    description:
+      "Explore interactive 3D visuals, full-stack MERN & Next.js projects, skills, and engineering timeline of Rajasekar RK.",
+    siteName: "Rajasekar RK Portfolio",
+    images: [
+      {
+        url: "/images/profile.png",
+        width: 800,
+        height: 800,
+        alt: "Rajasekar RK - MERN Full Stack Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rajasekar RK | MERN Full Stack Developer",
+    description:
+      "Interactive 3D Developer Portfolio featuring Next.js, React, Node.js, MongoDB, and Three.js builds.",
+    images: ["/images/profile.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`} style={{ scrollBehavior: 'smooth' }}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${outfit.variable} dark scroll-smooth`}
+    >
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body>
-        <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
-            <CssBaseline />
-            {children}
-          </ThemeProvider>
-        </AppRouterCacheProvider>
+      <body className="min-h-screen bg-[#050816] text-slate-100 antialiased selection:bg-[#00f5d4]/30 selection:text-[#00f5d4]">
+        <ScrollProgress />
+        <CursorGlow />
+        {children}
       </body>
     </html>
   );

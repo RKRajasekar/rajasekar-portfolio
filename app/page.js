@@ -1,75 +1,37 @@
 import React from "react";
-import Box from "@mui/material/Box";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import Education from "./components/Education";
-import Resume from "./components/Resume";
+import Timeline from "./components/Timeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import TechBackground from "./components/TechBackground";
 
 export default function Home() {
   return (
-    <Box
-      sx={{
-        backgroundColor: "background.default",
-        color: "text.primary",
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-      }}
-    >
-      {/* Layer 1 & 2 & 3: Dark Navy Base, Animated Tech Network & Ambient Readability Overlays */}
-      <TechBackground />
+    <div className="relative flex min-h-screen flex-col bg-[#050816] text-slate-100">
+      {/* Subtle Background Grid Overlay */}
+      <div
+        aria-hidden="true"
+        className="bg-grid-pattern pointer-events-none fixed inset-0 z-0 opacity-60"
+      />
 
-      {/* Layer 4: Interactive Portfolio Content */}
-      <Box
-        sx={{
-          position: "relative",
-          zIndex: 1,
-          display: "flex",
-          flexDirection: "column",
-          minHeight: "100vh",
-        }}
-      >
-        {/* Navbar */}
-        <Navbar />
+      {/* Sticky Glassmorphic Navbar */}
+      <Navbar />
 
-        {/* Main Content Sections */}
-        <Box component="main" sx={{ flexGrow: 1 }}>
-          {/* Hero Section */}
-          <Hero />
+      {/* Main Content */}
+      <main className="relative z-10 flex-1">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Timeline />
+        <Contact />
+      </main>
 
-          {/* About Section */}
-          <About />
-
-          {/* Skills Section */}
-          <Skills />
-
-          {/* Projects Section */}
-          <Projects />
-
-          {/* Experience Section */}
-          <Experience />
-
-          {/* Education & Certifications Section */}
-          <Education />
-
-          {/* Resume CTA Section */}
-          <Resume />
-
-          {/* Contact Section */}
-          <Contact />
-        </Box>
-
-        {/* Footer */}
-        <Footer />
-      </Box>
-    </Box>
+      {/* Footer */}
+      <Footer />
+    </div>
   );
 }
