@@ -83,15 +83,11 @@ export default function Contact() {
       return;
     }
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
-    if (!accessKey || accessKey === "your_web3forms_access_key_here") {
-      setToast({
-        type: "error",
-        message:
-          "Web3Forms key not configured yet. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to .env.local.",
-      });
-      return;
-    }
+    const envKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+    const accessKey =
+      envKey && envKey !== "your_web3forms_access_key_here"
+        ? envKey
+        : "dd6cb7d1-254d-4a64-bc1a-fa879bfc36d5";
 
     setIsSubmitting(true);
 
