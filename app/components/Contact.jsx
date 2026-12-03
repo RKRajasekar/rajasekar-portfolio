@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./ui/BrandIcons";
-import SectionHeading from "./ui/SectionHeading";
+import GravityLettersHeading from "./GravityLettersHeading";
 import { personalInfo } from "@/data/portfolio";
 
 const GlobeCanvas = dynamic(() => import("./canvas/GlobeCanvas"), {
@@ -142,7 +142,7 @@ export default function Contact() {
       className="relative border-t border-white/5 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
+        <GravityLettersHeading
           eyebrow="Get In Touch"
           title="Let's Build Something Together"
           subtitle="Have a project, internship, or full-time role in mind? Send a message directly to my Gmail inbox."
@@ -160,7 +160,7 @@ export default function Contact() {
             <div>
               <div className="relative h-60 w-full sm:h-64">
                 <GlobeCanvas />
-                <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#050816]/80 px-3 py-1 text-[10px] font-medium tracking-wider text-slate-400">
+                <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#050816]/80 px-3 py-1 text-[10px] font-medium tracking-wider text-slate-400">
                   Interactive 3D Globe • Drag to explore
                 </span>
               </div>

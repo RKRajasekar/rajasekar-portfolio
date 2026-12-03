@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { GraduationCap, Code2, Sparkles, Download } from "lucide-react";
-import SectionHeading from "./ui/SectionHeading";
+import DominoHeading from "./DominoHeading";
 import TiltCard from "./ui/TiltCard";
 import { personalInfo } from "@/data/portfolio";
 
@@ -15,7 +15,7 @@ export default function About() {
       className="relative border-t border-white/5 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
+        <DominoHeading
           eyebrow="About Me"
           title="Engineering Scalable Web Experiences"
           subtitle="Bridging clean frontend craft with reliable backend architecture."

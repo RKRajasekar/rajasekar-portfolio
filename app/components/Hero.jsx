@@ -193,7 +193,7 @@ export default function Hero() {
           className="order-1 relative h-[320px] w-full sm:h-[400px] lg:order-2 lg:col-span-6 lg:h-[540px]"
         >
           <HeroCanvas />
-          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#050816]/75 px-3 py-1 text-[11px] font-medium tracking-wider text-slate-400 backdrop-blur-md">
+          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#050816]/75 px-3 py-1 text-[11px] font-medium tracking-wider text-slate-400 backdrop-blur-md">
             Drag to rotate 3D core
           </div>
         </motion.div>
