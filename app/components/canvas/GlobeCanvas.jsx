@@ -10,7 +10,6 @@ import WebGLErrorBoundary from "@/app/components/ui/WebGLErrorBoundary";
 
 function InteractiveGlobe({ simplified = false }) {
   const globeRef = useRef(null);
-  const ringRef = useRef(null);
 
   const nodePositions = useMemo(() => {
     const coords = [
@@ -31,45 +30,28 @@ function InteractiveGlobe({ simplified = false }) {
     if (globeRef.current) {
       globeRef.current.rotation.y += delta * 0.24;
     }
-    if (ringRef.current) {
-      ringRef.current.rotation.z += delta * 0.28;
-    }
   });
 
   return (
-    <group>
-      <group ref={globeRef}>
-        {/* Wireframe Geodesic Mesh */}
-        <mesh>
-          <icosahedronGeometry args={[1.42, simplified ? 2 : 3]} />
-          <meshBasicMaterial
-            color="#00f5d4"
-            wireframe
-            transparent
-            opacity={0.28}
-          />
-        </mesh>
+    <group ref={globeRef}>
+      {/* Wireframe Geodesic Mesh */}
+      <mesh>
+        <icosahedronGeometry args={[1.42, simplified ? 2 : 3]} />
+        <meshBasicMaterial
+          color="#00f5d4"
+          wireframe
+          transparent
+          opacity={0.28}
+        />
+      </mesh>
 
-        {/* Glowing Connection Nodes */}
-        {nodePositions.map((pos, idx) => (
-          <mesh key={idx} position={pos}>
-            <sphereGeometry args={[0.045, 12, 12]} />
-            <meshBasicMaterial color={idx % 2 === 0 ? "#00f5d4" : "#a855f7"} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* Orbital Ring */}
-      <group ref={ringRef} rotation={[Math.PI / 2.6, 0.35, 0]}>
-        <mesh>
-          <torusGeometry args={[1.85, 0.014, 10, simplified ? 48 : 80]} />
-          <meshBasicMaterial color="#8b5cf6" transparent opacity={0.55} />
+      {/* Glowing Connection Nodes */}
+      {nodePositions.map((pos, idx) => (
+        <mesh key={idx} position={pos}>
+          <sphereGeometry args={[0.045, 12, 12]} />
+          <meshBasicMaterial color={idx % 2 === 0 ? "#00f5d4" : "#38bdf8"} />
         </mesh>
-        <mesh position={[1.85, 0, 0]}>
-          <sphereGeometry args={[0.055, 12, 12]} />
-          <meshBasicMaterial color="#00f5d4" />
-        </mesh>
-      </group>
+      ))}
     </group>
   );
 }
