@@ -1,12 +1,34 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { motion, useInView } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
+function subscribeReducedMotion(callback) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 /**
  * Interactive 3D Domino Lettering Heading.
- * Triggers a sequential topple-and-rebuild wave on scroll, click, or hover sweep.
+ * Bold 3D-extruded letters tip sideways like dominoes in a chain reaction
+ * and smoothly stand back up (rebuild) on scroll, loop, hover, or click.
  */
 export default function DominoHeading({
   eyebrow = "About Me",
@@ -15,11 +37,16 @@ export default function DominoHeading({
 }) {
   const containerRef = useRef(null);
   const timersRef = useRef([]);
-  const isInView = useInView(containerRef, { once: true, amount: 0.4 });
+  const isInView = useInView(containerRef, { amount: 0.35 });
 
   const [toppledMap, setToppledMap] = useState({});
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const [isWaving, setIsWaving] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
 
   // Split title into words + global non-space character indices for clean wrapping
   const { words, totalChars } = useMemo(() => {
@@ -46,25 +73,31 @@ export default function DominoHeading({
 
   const triggerDominoWave = useCallback(
     (startIndex = 0) => {
-      if (totalChars === 0) return;
+      if (totalChars === 0 || reducedMotion) return;
       clearTimers();
       setIsWaving(true);
 
-      const stepMs = 28;
-      const holdMs = 460;
+      const fallStepMs = 36;
+      const holdMs = 620;
+      const standStepMs = 28;
       const maxSteps = Math.max(startIndex, totalChars - 1 - startIndex);
+      const rebuildStartMs = maxSteps * fallStepMs + holdMs;
 
       for (let i = 0; i < totalChars; i++) {
         const dist = Math.abs(i - startIndex);
-        const fallDelay = dist * stepMs;
-        const standDelay = maxSteps * stepMs + holdMs + dist * 22;
+        const fallDelay = dist * fallStepMs;
+        // Rebuild from the end back to start for a reverse stand-up wave
+        const standDelay = rebuildStartMs + (maxSteps - dist) * standStepMs;
 
         const fallTimer = setTimeout(() => {
-          setToppledMap((prev) => ({ ...prev, [i]: true }));
+          setToppledMap((prev) => ({
+            ...prev,
+            [i]: i < startIndex ? -1 : 1,
+          }));
         }, fallDelay);
 
         const standTimer = setTimeout(() => {
-          setToppledMap((prev) => ({ ...prev, [i]: false }));
+          setToppledMap((prev) => ({ ...prev, [i]: 0 }));
         }, standDelay);
 
         timersRef.current.push(fallTimer, standTimer);
@@ -73,21 +106,30 @@ export default function DominoHeading({
       const endTimer = setTimeout(() => {
         setIsWaving(false);
         setToppledMap({});
-      }, maxSteps * stepMs + holdMs + maxSteps * 22 + 320);
+      }, rebuildStartMs + maxSteps * standStepMs + 380);
 
       timersRef.current.push(endTimer);
     },
-    [totalChars, clearTimers]
+    [totalChars, reducedMotion, clearTimers]
   );
 
-  // Auto-trigger sequential domino wave once when scrolled into view
+  // Trigger on scroll into view and gently loop topple-and-rebuild while visible
   useEffect(() => {
-    if (!isInView) return;
-    const initTimer = setTimeout(() => {
+    if (!isInView || reducedMotion || hoveredIdx !== null) return;
+
+    const initialTimer = setTimeout(() => {
       triggerDominoWave(0);
-    }, 180);
-    return () => clearTimeout(initTimer);
-  }, [isInView, triggerDominoWave]);
+    }, 260);
+
+    const loopTimer = setInterval(() => {
+      triggerDominoWave(0);
+    }, 5200);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(loopTimer);
+    };
+  }, [isInView, reducedMotion, hoveredIdx, triggerDominoWave]);
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -97,7 +139,7 @@ export default function DominoHeading({
   };
 
   return (
-    <div ref={containerRef} className="mx-auto mb-14 max-w-4xl text-center">
+    <div ref={containerRef} className="mx-auto mb-14 max-w-5xl text-center">
       {eyebrow && (
         <motion.span
           initial={{ opacity: 0, y: 16 }}
@@ -111,55 +153,75 @@ export default function DominoHeading({
         </motion.span>
       )}
 
-      {/* Accessible Screen Reader Heading + Interactive 3D Domino Block Grid */}
+      {/* Accessible Screen Reader Heading + Interactive 3D Domino Lettering */}
       <h2
         aria-label={title}
         onClick={() => triggerDominoWave(0)}
         onKeyDown={handleKeyDown}
         tabIndex={0}
-        className="mx-auto cursor-pointer select-none outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#00f5d4]/60"
+        className="mx-auto cursor-pointer px-2 py-3 select-none outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#00f5d4]/60"
       >
         <span className="sr-only">{title}</span>
 
         <span
           aria-hidden="true"
-          style={{ perspective: "950px" }}
-          className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-4 sm:gap-y-3"
+          style={{ perspective: "1000px" }}
+          className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 sm:gap-x-5 sm:gap-y-2.5"
         >
           {words.map((wordChars, wIdx) => (
             <span
               key={wIdx}
-              className="inline-flex flex-wrap justify-center gap-[3px] sm:gap-1"
+              className="inline-flex flex-wrap justify-center"
             >
               {wordChars.map(({ char, idx }) => {
-                const isToppled = Boolean(toppledMap[idx]);
-                const hoverDist =
-                  hoveredIdx !== null ? Math.abs(idx - hoveredIdx) : null;
-                const isHoverDirect = hoverDist === 0;
-                const isHoverNeighbor = hoverDist !== null && hoverDist <= 2 && hoverDist > 0;
+                const toppleDir = toppledMap[idx] || 0; // 1 = right, -1 = left, 0 = standing
+                const isToppled = toppleDir !== 0;
 
-                const rotateX = isToppled
-                  ? 62
-                  : isHoverDirect
-                  ? 38
-                  : isHoverNeighbor
-                  ? 18 / hoverDist
-                  : 0;
-                const rotateY = isToppled
-                  ? 14
-                  : isHoverDirect
-                  ? 14
-                  : isHoverNeighbor
-                  ? 6 / hoverDist
-                  : 0;
-                const translateY = isToppled ? 6 : isHoverDirect ? 3 : 0;
-                const isLit = isToppled || isHoverDirect || isHoverNeighbor;
+                // Neighbor knock-on ripple when hovering individual letters
+                const forwardDist =
+                  hoveredIdx !== null ? idx - hoveredIdx : null;
+                const isHoverDirect = forwardDist === 0;
+                const isHoverRipple =
+                  forwardDist !== null && forwardDist > 0 && forwardDist <= 3;
+
+                let rotateZ = 0;
+                let rotateX = 0;
+                let rotateY = 0;
+                let translateX = 0;
+                let translateY = 0;
+
+                if (isToppled) {
+                  rotateZ = toppleDir * 72;
+                  rotateX = 28;
+                  rotateY = toppleDir * -18;
+                  translateX = toppleDir * 5;
+                  translateY = 10;
+                } else if (isHoverDirect) {
+                  rotateZ = 48;
+                  rotateX = 20;
+                  rotateY = -12;
+                  translateX = 3;
+                  translateY = 5;
+                } else if (isHoverRipple) {
+                  const decay = 1 - forwardDist * 0.28;
+                  rotateZ = 34 * decay;
+                  rotateX = 14 * decay;
+                  rotateY = -8 * decay;
+                  translateY = 3 * decay;
+                }
+
+                const isLit = isToppled || isHoverDirect || isHoverRipple;
 
                 return (
                   <motion.span
                     key={idx}
                     onPointerEnter={(e) => {
-                      if (e.pointerType !== "touch") setHoveredIdx(idx);
+                      if (e.pointerType !== "touch") {
+                        clearTimers();
+                        setIsWaving(false);
+                        setToppledMap({});
+                        setHoveredIdx(idx);
+                      }
                     }}
                     onPointerLeave={(e) => {
                       if (e.pointerType !== "touch") setHoveredIdx(null);
@@ -169,61 +231,69 @@ export default function DominoHeading({
                       triggerDominoWave(idx);
                     }}
                     animate={{
+                      rotateZ,
                       rotateX,
                       rotateY,
+                      x: translateX,
                       y: translateY,
-                      scale: isHoverDirect ? 1.08 : isToppled ? 0.96 : 1,
+                      scale: isHoverDirect ? 1.08 : 1,
                     }}
-                    transition={{
-                      type: "spring",
-                      stiffness: isToppled ? 230 : 270,
-                      damping: isToppled ? 17 : 18,
-                      mass: 0.75,
-                    }}
+                    transition={
+                      isToppled
+                        ? {
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 16,
+                            mass: 0.85,
+                          }
+                        : {
+                            type: "spring",
+                            stiffness: 210,
+                            damping: 15,
+                            mass: 0.9,
+                          }
+                    }
                     style={{
                       transformStyle: "preserve-3d",
-                      transformOrigin: "bottom center",
+                      transformOrigin: "78% 88%",
                     }}
-                    className="relative inline-flex h-9 min-w-[21px] items-center justify-center px-1 text-xl font-extrabold tracking-tight sm:h-12 sm:min-w-[30px] sm:px-2 sm:text-4xl md:h-14 md:min-w-[34px] md:text-5xl"
+                    className="relative inline-block px-[0.5px] text-4xl leading-[1.15] font-black tracking-tight sm:px-[1px] sm:text-5xl md:text-6xl lg:text-[4.25rem] will-change-transform"
                   >
-                    {/* Extruded 3D Back Depth Plate */}
+                    {/* Back 3D Extrusion Depth Layer */}
                     <span
-                      style={{ transform: "translateZ(-6px)" }}
-                      className={`pointer-events-none absolute inset-0 rounded-lg border transition-colors duration-200 ${
-                        isLit
-                          ? "border-[#8b5cf6]/70 bg-[#8b5cf6]/25"
-                          : "border-cyan-400/20 bg-[#0b1124]"
-                      }`}
-                    />
-
-                    {/* Neon Side/Bottom Domino Edge Rim */}
-                    <span
-                      style={{ transform: "translateZ(-3px)" }}
-                      className={`pointer-events-none absolute inset-x-0 bottom-0 h-1.5 rounded-b-lg transition-opacity duration-200 ${
-                        isLit
-                          ? "bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] opacity-95"
-                          : "bg-cyan-400/30 opacity-50"
-                      }`}
-                    />
-
-                    {/* Front Glassmorphic Domino Tile Face */}
-                    <span
-                      style={{ transform: "translateZ(2px)" }}
-                      className={`relative flex h-full w-full items-center justify-center rounded-lg border px-1 backdrop-blur-md transition-all duration-200 ${
-                        isLit
-                          ? "border-[#00f5d4]/75 bg-[#0d1633]/95 shadow-[0_8px_24px_rgba(0,245,212,0.3)]"
-                          : "border-white/10 bg-[#0b1124]/85 shadow-[0_6px_16px_rgba(0,0,0,0.45)]"
+                      style={{ transform: "translate3d(-2px, 3px, -6px)" }}
+                      className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
+                        isLit ? "text-[#8b5cf6]/80" : "text-purple-900/65"
                       }`}
                     >
-                      <span
-                        className={`bg-gradient-to-b bg-clip-text text-transparent ${
-                          isLit
-                            ? "from-[#00f5d4] via-sky-300 to-purple-300"
-                            : "from-slate-50 via-slate-100 to-cyan-200"
-                        }`}
-                      >
-                        {char}
-                      </span>
+                      {char}
+                    </span>
+
+                    {/* Mid 3D Cyan Bevel Layer */}
+                    <span
+                      style={{ transform: "translate3d(-1px, 1.5px, -3px)" }}
+                      className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
+                        isLit ? "text-[#00f5d4]/80" : "text-cyan-700/65"
+                      }`}
+                    >
+                      {char}
+                    </span>
+
+                    {/* Front Crisp Typographic Glyph */}
+                    <span
+                      style={{
+                        transform: "translateZ(2px)",
+                        filter: isLit
+                          ? "drop-shadow(0 0 14px rgba(0, 245, 212, 0.55))"
+                          : "drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45))",
+                      }}
+                      className={`relative inline-block bg-gradient-to-b bg-clip-text text-transparent transition-all duration-200 ${
+                        isLit
+                          ? "from-[#00f5d4] via-sky-200 to-purple-300"
+                          : "from-slate-50 via-slate-100 to-cyan-200"
+                      }`}
+                    >
+                      {char}
                     </span>
                   </motion.span>
                 );
@@ -234,13 +304,13 @@ export default function DominoHeading({
       </h2>
 
       {/* Micro Interactive Hint */}
-      <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-slate-500">
+      <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-slate-500">
         <Sparkles
           className={`h-3 w-3 ${
             isWaving ? "animate-pulse text-[#8b5cf6]" : "text-[#00f5d4]"
           }`}
         />
-        <span>Sweep or click any letter to trigger domino wave</span>
+        <span>Sweep or click any letter to topple &amp; rebuild dominoes</span>
       </div>
 
       <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] shadow-[0_0_14px_rgba(0,245,212,0.45)]" />

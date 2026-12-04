@@ -78,7 +78,7 @@ function CenterProfileImage() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
+      className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
     >
       <div className="relative h-[112px] w-[112px] rounded-full bg-gradient-to-tr from-[#00f5d4] via-sky-400 to-[#8b5cf6] p-[2.5px] shadow-[0_0_28px_rgba(0,245,212,0.35)] sm:h-[122px] sm:w-[122px]">
         <div className="relative h-full w-full overflow-hidden rounded-full bg-[#050816]">
