@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo, useSyncExternalStore } from "react";
 import { Award } from "lucide-react";
 
 const GLITCH_CHARS = "!<>-_\\/[]{}—=+*^?#01";
@@ -26,8 +26,8 @@ function seededRand(seed) {
 
 /**
  * Interactive 3D Glitch Text Heading.
- * Clean, sharp 3D chromatic typography at rest; triggers cyberpunk slice,
- * RGB aberration, scanline flicker, and character jitter on cursor hover or tap.
+ * Locks all 3D chromatic shadows, clip-path slices, and scanlines per word so
+ * responsive line-wrapping never desynchronizes across screen sizes.
  */
 export default function GlitchHeading({
   title = "Certifications & Credentials",
@@ -45,6 +45,21 @@ export default function GlitchHeading({
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot
   );
+
+  // Split title into words with global character indices so every word wraps
+  // identically across shadow, main, slice, and scanline layers.
+  const { words, totalChars } = useMemo(() => {
+    let running = 0;
+    const list = title.split(" ").map((word) => {
+      const chars = Array.from(word).map((ch) => {
+        const globalIdx = running;
+        running += 1;
+        return { ch, globalIdx };
+      });
+      return { word, chars };
+    });
+    return { words: list, totalChars: Math.max(1, running) };
+  }, [title]);
 
   // Run crisp 65ms glitch frames only while actively hovered/tapped
   useEffect(() => {
@@ -89,10 +104,8 @@ export default function GlitchHeading({
     }, 680);
   }, [reducedMotion]);
 
-  const chars = Array.from(title);
   const glitching = isActive && !reducedMotion;
 
-  // Deterministic slice offsets reacting to cursor + tick
   const slice1Offset = glitching
     ? (seededRand(glitchTick * 3 + 1) - 0.5) * 14
     : 0;
@@ -114,7 +127,7 @@ export default function GlitchHeading({
         onPointerLeave={handlePointerLeave}
         onClick={handleTapGlitch}
         style={{ perspective: "900px" }}
-        className="relative inline-flex cursor-pointer flex-wrap items-center justify-center gap-3 px-3 py-2 select-none sm:gap-4"
+        className="relative inline-flex max-w-full cursor-pointer flex-wrap items-center justify-center gap-2.5 px-3 py-2 select-none sm:gap-4"
       >
         {showIcon && (
           <Award
@@ -126,7 +139,7 @@ export default function GlitchHeading({
           />
         )}
 
-        {/* Accessible Heading with Zero CLS */}
+        {/* Accessible Heading with Word-Locked Multi-Layer Glitch */}
         <h3
           aria-label={title}
           style={{
@@ -137,103 +150,125 @@ export default function GlitchHeading({
         >
           <span className="sr-only">{title}</span>
 
-          {/* Resting 3D Chromatic Depth Shadows */}
           <span
             aria-hidden="true"
-            style={{
-              transform: glitching
-                ? `translate3d(${-4 + slice1Offset * 0.3}px, 1.5px, -6px)`
-                : "translate3d(-1.5px, 1.5px, -4px)",
-            }}
-            className={`pointer-events-none absolute inset-0 transition-all duration-75 ${
-              glitching ? "text-[#B89768]/85" : "text-[#B89768]/40"
-            }`}
+            className="inline-flex flex-wrap items-center justify-center gap-x-[0.28em] gap-y-1"
           >
-            {title}
-          </span>
-
-          <span
-            aria-hidden="true"
-            style={{
-              transform: glitching
-                ? `translate3d(${4 + slice2Offset * 0.3}px, -1.5px, -8px)`
-                : "translate3d(1.5px, -1px, -6px)",
-            }}
-            className={`pointer-events-none absolute inset-0 transition-all duration-75 ${
-              glitching ? "text-[#3B483B]/75" : "text-[#9CA3AF]/45"
-            }`}
-          >
-            {title}
-          </span>
-
-          {/* Main Crisp Layer (with localized character jitter near cursor) */}
-          <span
-            aria-hidden="true"
-            style={{ transform: "translateZ(4px)" }}
-            className="relative inline-block text-[#111827]"
-          >
-            {chars.map((ch, idx) => {
-              if (!glitching || ch === " ") {
-                return <span key={idx}>{ch}</span>;
-              }
-              const charNorm = idx / Math.max(1, chars.length - 1);
-              const nearCursor = Math.abs(charNorm - cursorNormX) < 0.22;
-              const r = seededRand(glitchTick * 31 + idx * 7);
-              const shouldScramble = nearCursor && r > 0.78;
-              const displayChar = shouldScramble
-                ? GLITCH_CHARS[Math.floor(r * GLITCH_CHARS.length)]
-                : ch;
-              const jitterY = nearCursor && r > 0.65 ? (r - 0.5) * 4 : 0;
-
-              return (
+            {words.map((wordObj, wIdx) => (
+              <span
+                key={`${wordObj.word}-${wIdx}`}
+                style={{ transformStyle: "preserve-3d" }}
+                className="relative inline-block whitespace-nowrap"
+              >
+                {/* Resting / Active 3D Chromatic Depth Shadows (locked inside this word) */}
                 <span
-                  key={idx}
                   style={{
-                    display: "inline-block",
-                    transform: jitterY ? `translateY(${jitterY}px)` : undefined,
-                    color: shouldScramble ? "#7A5C35" : undefined,
+                    transform: glitching
+                      ? `translate3d(${-4 + slice1Offset * 0.3}px, 1.5px, -6px)`
+                      : "translate3d(-1.5px, 1.5px, -4px)",
                   }}
+                  className={`pointer-events-none absolute inset-0 transition-all duration-75 ${
+                    glitching ? "text-[#B89768]/85" : "text-[#B89768]/40"
+                  }`}
                 >
-                  {displayChar}
+                  {wordObj.word}
                 </span>
-              );
-            })}
-          </span>
 
-          {/* Active Horizontal Clip-Path Slices */}
-          {glitching && (
-            <>
-              <span
-                aria-hidden="true"
-                style={{
-                  clipPath: `inset(${slice1Top}% 0 ${Math.max(5, 82 - slice1Top)}% 0)`,
-                  transform: `translate3d(${slice1Offset}px, 0, 8px)`,
-                }}
-                className="pointer-events-none absolute inset-0 text-[#B89768]"
-              >
-                {title}
+                <span
+                  style={{
+                    transform: glitching
+                      ? `translate3d(${4 + slice2Offset * 0.3}px, -1.5px, -8px)`
+                      : "translate3d(1.5px, -1px, -6px)",
+                  }}
+                  className={`pointer-events-none absolute inset-0 transition-all duration-75 ${
+                    glitching ? "text-[#3B483B]/75" : "text-[#9CA3AF]/45"
+                  }`}
+                >
+                  {wordObj.word}
+                </span>
+
+                {/* Main Crisp Word Layer (scrambled chars occupy fixed slot so width never shifts) */}
+                <span
+                  style={{ transform: "translateZ(4px)" }}
+                  className="relative inline-block text-[#111827]"
+                >
+                  {wordObj.chars.map(({ ch, globalIdx }) => {
+                    if (!glitching) {
+                      return <span key={globalIdx}>{ch}</span>;
+                    }
+                    const charNorm =
+                      globalIdx / Math.max(1, totalChars - 1);
+                    const nearCursor = Math.abs(charNorm - cursorNormX) < 0.22;
+                    const r = seededRand(glitchTick * 31 + globalIdx * 7);
+                    const shouldScramble = nearCursor && r > 0.78;
+                    const displayChar = shouldScramble
+                      ? GLITCH_CHARS[Math.floor(r * GLITCH_CHARS.length)]
+                      : ch;
+                    const jitterY = nearCursor && r > 0.65 ? (r - 0.5) * 4 : 0;
+
+                    return (
+                      <span
+                        key={globalIdx}
+                        style={{
+                          transform: jitterY
+                            ? `translateY(${jitterY}px)`
+                            : undefined,
+                        }}
+                        className="relative inline-block"
+                      >
+                        {/* Reserve original glyph box so scrambled glyphs never shift width */}
+                        <span className={shouldScramble ? "invisible" : ""}>
+                          {ch}
+                        </span>
+                        {shouldScramble && (
+                          <span className="absolute inset-0 flex items-center justify-center text-[#7A5C35]">
+                            {displayChar}
+                          </span>
+                        )}
+                      </span>
+                    );
+                  })}
+                </span>
+
+                {/* Active Horizontal Clip-Path Slices + Scanline Flicker */}
+                {glitching && (
+                  <>
+                    <span
+                      style={{
+                        clipPath: `inset(${slice1Top}% 0 ${Math.max(
+                          5,
+                          82 - slice1Top
+                        )}% 0)`,
+                        transform: `translate3d(${slice1Offset}px, 0, 8px)`,
+                      }}
+                      className="pointer-events-none absolute inset-0 text-[#B89768]"
+                    >
+                      {wordObj.word}
+                    </span>
+                    <span
+                      style={{
+                        clipPath: `inset(${slice2Top}% 0 ${Math.max(
+                          2,
+                          85 - slice2Top
+                        )}% 0)`,
+                        transform: `translate3d(${slice2Offset}px, 0, 10px)`,
+                      }}
+                      className="pointer-events-none absolute inset-0 text-[#3B483B]"
+                    >
+                      {wordObj.word}
+                    </span>
+                    <span
+                      style={{
+                        backgroundImage:
+                          "repeating-linear-gradient(0deg, rgba(184,151,104,0.16) 0px, rgba(184,151,104,0.16) 1px, transparent 1px, transparent 4px)",
+                      }}
+                      className="pointer-events-none absolute inset-0 opacity-75"
+                    />
+                  </>
+                )}
               </span>
-              <span
-                aria-hidden="true"
-                style={{
-                  clipPath: `inset(${slice2Top}% 0 ${Math.max(2, 85 - slice2Top)}% 0)`,
-                  transform: `translate3d(${slice2Offset}px, 0, 10px)`,
-                }}
-                className="pointer-events-none absolute inset-0 text-[#3B483B]"
-              >
-                {title}
-              </span>
-              {/* Subtle Scanline Flicker Overlay */}
-              <span
-                aria-hidden="true"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(0deg, rgba(184,151,104,0.16) 0px, rgba(184,151,104,0.16) 1px, transparent 1px, transparent 4px)",
-                }}
-                className="pointer-events-none absolute inset-0 opacity-75"
-              />
-            </>
-          )}
+            ))}
+          </span>
         </h3>
       </div>
 
