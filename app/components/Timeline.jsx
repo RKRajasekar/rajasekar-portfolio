@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import ScatterHeading from "./ScatterHeading";
 import Timeline3DRing from "./Timeline3DRing";
-import GlitchHeading from "./GlitchHeading";
+import MeshLetteringHeading from "./MeshLetteringHeading";
 import ShaderCard from "./ShaderCard";
 import { timelineItems, certifications } from "@/data/portfolio";
 
@@ -32,7 +32,7 @@ export default function Timeline() {
           transition={{ duration: 0.55 }}
           className="mt-20"
         >
-          <GlitchHeading title="Certifications & Credentials" />
+          <MeshLetteringHeading title="Certifications & Credentials" />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map((cert, idx) => (
