@@ -15,14 +15,13 @@ import {
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./ui/BrandIcons";
 import GravityLettersHeading from "./GravityLettersHeading";
-import { useNearViewport } from "@/app/hooks/useNearViewport";
 import { personalInfo } from "@/data/portfolio";
 
 const GlobeCanvas = dynamic(() => import("./canvas/GlobeCanvas"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
-      <div className="h-36 w-36 animate-pulse rounded-full bg-gradient-to-tr from-[#00f5d4]/15 to-[#8b5cf6]/15 blur-xl" />
+      <div className="h-36 w-36 rounded-full border border-[#B89768]/35 bg-gradient-to-tr from-[#E6D5B8]/30 to-[#E6E8E2]/30" />
     </div>
   ),
 });
@@ -38,10 +37,6 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState(null);
-  const [globeTriggerRef, shouldLoadGlobe] = useNearViewport({
-    rootMargin: "450px 0px",
-    once: true,
-  });
 
   useEffect(() => {
     if (!toast) return;
@@ -163,14 +158,8 @@ export default function Contact() {
             className="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5"
           >
             <div>
-              <div ref={globeTriggerRef} className="relative h-60 w-full sm:h-64">
-                {shouldLoadGlobe ? (
-                  <GlobeCanvas />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center">
-                    <div className="h-36 w-36 rounded-full border border-[#B89768]/35 bg-gradient-to-tr from-[#E6D5B8]/30 to-[#E6E8E2]/30" />
-                  </div>
-                )}
+              <div className="relative h-60 w-full sm:h-64">
+                <GlobeCanvas />
                 <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#111827]/10 bg-[#FAF9F6]/90 px-3 py-1 text-[10px] font-medium tracking-wider text-[#6B7280]">
                   Interactive 3D Globe • Drag to explore
                 </span>
