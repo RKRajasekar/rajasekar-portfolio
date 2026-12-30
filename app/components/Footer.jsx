@@ -44,13 +44,13 @@ export default function Footer() {
         </div>
 
         {/* Quick Links */}
-        <nav className="flex flex-wrap items-center justify-center gap-5">
+        <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-5">
           {footerLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-xs font-medium text-[#4B5563] transition hover:text-[#111827] sm:text-sm"
+              className="py-1 text-xs font-medium text-[#4B5563] transition hover:text-[#111827] sm:text-sm"
             >
               {link.label}
             </a>
@@ -58,13 +58,13 @@ export default function Footer() {
         </nav>
 
         {/* Socials + Back to Top */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -73,14 +73,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
           >
             <LinkedInIcon className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
             aria-label="Email"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
           >
             <Mail className="h-4 w-4" />
           </a>
@@ -89,7 +89,7 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111827] px-3.5 py-2 text-xs font-semibold text-[#FAF9F6] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1F2937]"
+            className="ml-1 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-[#FAF9F6] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1F2937]"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             Top

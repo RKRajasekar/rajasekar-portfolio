@@ -259,7 +259,7 @@ export default function DominoHeading({
                     }}
                     data-char={char}
                     data-lit={isLit ? "true" : "false"}
-                    className="domino-char inline-block px-[0.5px] text-4xl leading-[1.15] font-black tracking-tight sm:px-[1px] sm:text-5xl md:text-6xl lg:text-[4.25rem] will-change-transform"
+                    className="domino-char inline-block px-[0.5px] text-[1.8rem] leading-[1.15] font-black tracking-tight min-[375px]:text-4xl sm:px-[1px] sm:text-5xl md:text-6xl lg:text-[4.25rem] will-change-transform"
                   >
                     {/* Front Crisp Typographic Glyph (3D bevels rendered via ::before/::after) */}
                     <span

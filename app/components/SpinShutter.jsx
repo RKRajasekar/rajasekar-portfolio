@@ -516,14 +516,14 @@ export default function SpinShutter({ projects = [] }) {
 
           {/* Mobile Controls */}
           <div className="mt-5 flex items-center justify-between border-t border-[#111827]/10 pt-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 aria-label="Previous project"
                 onClick={() =>
                   setMobileIndex((prev) => (prev - 1 + total) % total)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827] transition hover:border-[#B89768]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -531,7 +531,7 @@ export default function SpinShutter({ projects = [] }) {
                 type="button"
                 aria-label="Next project"
                 onClick={() => setMobileIndex((prev) => (prev + 1) % total)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827] transition hover:border-[#B89768]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -540,7 +540,7 @@ export default function SpinShutter({ projects = [] }) {
             <button
               type="button"
               onClick={() => handleSelectProject(activeMobileProject)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-[#FAF9F6]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-[#FAF9F6]"
             >
               <Maximize2 className="h-3.5 w-3.5" />
               Open Details
@@ -596,14 +596,14 @@ export default function SpinShutter({ projects = [] }) {
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-card relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+              className="glass-card relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-3xl p-5 sm:p-8"
             >
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
+                className="absolute top-3.5 right-3.5 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/95 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827] sm:top-4 sm:right-4"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -707,7 +707,7 @@ export default function SpinShutter({ projects = [] }) {
                         type="button"
                         onClick={() => stepSelected(-1)}
                         aria-label="Previous project in modal"
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -715,7 +715,7 @@ export default function SpinShutter({ projects = [] }) {
                         type="button"
                         onClick={() => stepSelected(1)}
                         aria-label="Next project in modal"
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
+                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>

@@ -146,7 +146,7 @@ export default function ScatterHeading({
         onPointerLeave={handlePointerLeave}
         onClick={handleTapScatter}
         style={{ perspective: "900px" }}
-        className="mx-auto cursor-pointer px-2 py-2 text-4xl font-extrabold tracking-tight text-[#111827] select-none sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+        className="mx-auto cursor-pointer px-2 py-2 text-[1.85rem] font-extrabold tracking-tight text-[#111827] select-none min-[375px]:text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem]"
       >
         <span className="sr-only">{title}</span>
 

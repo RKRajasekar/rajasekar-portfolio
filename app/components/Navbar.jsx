@@ -87,10 +87,10 @@ export default function Navbar() {
           onClick={(e) => handleLinkClick(e, "#home")}
           className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#111827]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111827] text-xs font-black tracking-wider text-[#FAF9F6] shadow-[0_6px_18px_rgba(17,24,39,0.16)] transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#111827] text-xs font-black tracking-wider text-[#FAF9F6] shadow-[0_6px_18px_rgba(17,24,39,0.16)] transition-transform duration-300 group-hover:scale-105">
             {personalInfo.shortLogo}
           </span>
-          <span className="hidden sm:inline">
+          <span className="hidden truncate sm:inline">
             Rajasekar <span className="text-gradient">RK</span>
           </span>
         </a>
@@ -137,8 +137,9 @@ export default function Navbar() {
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#111827] backdrop-blur-md transition hover:border-[#B89768] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#111827] backdrop-blur-md transition hover:border-[#B89768] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -153,7 +154,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-[#111827]/10 bg-[#FAF9F6]/95 backdrop-blur-xl md:hidden"
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-[#111827]/10 bg-[#FAF9F6]/95 backdrop-blur-xl md:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5">
               {navLinks.map((link) => (

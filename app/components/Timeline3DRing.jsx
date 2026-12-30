@@ -87,13 +87,6 @@ function RingMilestoneCard({
     return 0.58 + depthNorm * 0.42;
   });
 
-  const filter = useTransform(ringAngleMV, (angleDeg) => {
-    const rad = ((baseAngleDeg + angleDeg) * Math.PI) / 180;
-    const depthNorm = (Math.cos(rad) + 1) / 2;
-    const blur = Math.max(0, (1 - depthNorm) * 1.9);
-    return `blur(${blur.toFixed(2)}px)`;
-  });
-
   const zIndex = useTransform(ringAngleMV, (angleDeg) => {
     const rad = ((baseAngleDeg + angleDeg) * Math.PI) / 180;
     const depthNorm = (Math.cos(rad) + 1) / 2;
@@ -109,7 +102,6 @@ function RingMilestoneCard({
         rotateY,
         scale,
         opacity,
-        filter: isHovered || isFront ? "blur(0px)" : filter,
         zIndex: isHovered ? 50 : zIndex,
         transformStyle: "preserve-3d",
       }}
@@ -120,7 +112,7 @@ function RingMilestoneCard({
         if (e.pointerType !== "touch") onHoverChange(null);
       }}
       onClick={() => onSelect(index)}
-      className="absolute top-1/2 left-1/2 w-[275px] -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none will-change-transform sm:w-[340px] md:w-[380px]"
+      className="absolute top-1/2 left-1/2 w-[252px] -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none will-change-transform min-[375px]:w-[280px] sm:w-[340px] md:w-[380px]"
     >
       <div
         className={`glass-card relative overflow-hidden rounded-3xl border p-5 transition-all duration-300 sm:p-6 ${
@@ -229,8 +221,10 @@ export default function Timeline3DRing({ items = [] }) {
     const updateRadii = () => {
       if (!stageRef.current) return;
       const w = stageRef.current.clientWidth;
-      if (w < 640) {
-        setRadii({ rx: Math.max(125, w * 0.34), rz: 115 });
+      if (w < 480) {
+        setRadii({ rx: Math.max(82, w * 0.25), rz: 100 });
+      } else if (w < 640) {
+        setRadii({ rx: Math.max(120, w * 0.3), rz: 120 });
       } else if (w < 1024) {
         setRadii({ rx: Math.min(285, w * 0.32), rz: 170 });
       } else {
@@ -407,7 +401,7 @@ export default function Timeline3DRing({ items = [] }) {
         onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerUp}
         style={{ perspective: "1400px" }}
-        className="relative mx-auto flex min-h-[450px] w-full touch-pan-y items-center justify-center overflow-x-clip py-6 cursor-grab active:cursor-grabbing sm:min-h-[470px]"
+        className="relative mx-auto flex min-h-[430px] w-full touch-pan-y items-center justify-center overflow-x-clip py-6 cursor-grab active:cursor-grabbing sm:min-h-[470px]"
       >
         {/* Glowing Champagne Circular Base Ring / Halo */}
         <div
@@ -466,7 +460,7 @@ export default function Timeline3DRing({ items = [] }) {
           type="button"
           onClick={handlePrev}
           aria-label="Rotate ring to previous milestone"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/85 text-[#374151] backdrop-blur-md transition hover:-translate-x-0.5 hover:border-[#B89768] hover:text-[#111827]"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/85 text-[#374151] backdrop-blur-md transition hover:-translate-x-0.5 hover:border-[#B89768] hover:text-[#111827]"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -480,7 +474,7 @@ export default function Timeline3DRing({ items = [] }) {
                 type="button"
                 onClick={() => rotateToIndex(idx)}
                 aria-label={`Rotate to ${item.title}`}
-                className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-full px-1"
+                className="flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-1"
               >
                 <span
                   className={`block h-2.5 rounded-full transition-all duration-300 ${
@@ -498,7 +492,7 @@ export default function Timeline3DRing({ items = [] }) {
           type="button"
           onClick={handleNext}
           aria-label="Rotate ring to next milestone"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/85 text-[#374151] backdrop-blur-md transition hover:translate-x-0.5 hover:border-[#B89768] hover:text-[#111827]"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/85 text-[#374151] backdrop-blur-md transition hover:translate-x-0.5 hover:border-[#B89768] hover:text-[#111827]"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

@@ -9,7 +9,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="cv-auto relative border-t border-[#111827]/8 py-24 sm:py-28"
+      className="relative overflow-x-clip border-t border-[#111827]/8 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <ShatterHeading

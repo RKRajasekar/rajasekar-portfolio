@@ -58,7 +58,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 sm:pt-28"
+      className="relative flex min-h-dvh items-center overflow-x-clip pt-20 pb-14 sm:pt-28 sm:pb-16"
     >
       {/* Subtle Studio Ivory Ambient Glows (pure radial gradient, zero filter blur layer) */}
       <div
@@ -78,12 +78,12 @@ export default function Hero() {
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6"
         >
-          <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#3B483B]">
-            <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
-            Available for Full Stack Roles
+          <div className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.11em] text-[#3B483B] sm:mb-5 sm:px-4 sm:text-xs sm:tracking-[0.16em]">
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 stroke-[2.5]" />
+            <span className="truncate">Available for Full Stack Roles</span>
           </div>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl md:text-6xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#111827] min-[375px]:text-4xl sm:text-5xl md:text-6xl">
             Hi, I&apos;m{" "}
             <span className="text-gradient block sm:inline">
               {personalInfo.name}
@@ -91,7 +91,7 @@ export default function Hero() {
           </h1>
 
           {/* Animated Typing Role in Crisp Monospace */}
-          <div className="mt-4 flex min-h-[2.4rem] items-center font-mono text-lg font-semibold text-[#1F2937] sm:text-2xl">
+          <div className="mt-3.5 flex min-h-[2.2rem] items-center font-mono text-base font-semibold text-[#1F2937] min-[375px]:text-lg sm:mt-4 sm:min-h-[2.4rem] sm:text-2xl">
             <span>{typedText}</span>
             <span className="ml-1 inline-block h-6 w-[2.5px] animate-pulse rounded-full bg-[#7A5C35]" />
           </div>
@@ -132,7 +132,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/75 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/75 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
               >
                 <GitHubIcon className="h-4 w-4" />
               </a>
@@ -141,14 +141,14 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/75 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/75 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
               >
                 <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
                 aria-label="Email"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/75 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/75 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -161,9 +161,9 @@ export default function Hero() {
           initial={{ scale: 0.96 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="order-1 relative flex flex-col items-center justify-center lg:order-2 lg:col-span-6"
+          className="order-1 relative flex w-full flex-col items-center justify-center lg:order-2 lg:col-span-6"
         >
-          <div className="relative h-[330px] w-full sm:h-[420px] lg:h-[520px]">
+          <div className="relative h-[280px] w-full max-w-[340px] min-[375px]:h-[310px] sm:h-[420px] sm:max-w-[460px] lg:h-[520px] lg:max-w-none">
             <ChromeOrbit />
           </div>
           <p className="mt-1 text-center text-[11px] font-medium tracking-wider text-[#6B7280]">

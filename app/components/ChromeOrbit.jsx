@@ -13,8 +13,8 @@ const ChromeOrbitWebGL = dynamic(() => import("./ChromeOrbitWebGL"), {
 const KINETIC_RINGS = [
   {
     id: 1,
-    sizeClass: "h-[248px] w-[248px] sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px]",
-    trackClass: "h-[268px] w-[268px] sm:h-[344px] sm:w-[344px] lg:h-[388px] lg:w-[388px]",
+    sizeClass: "h-[212px] w-[212px] min-[375px]:h-[244px] min-[375px]:w-[244px] sm:h-[320px] sm:w-[320px] lg:h-[360px] lg:w-[360px]",
+    trackClass: "h-[230px] w-[230px] min-[375px]:h-[264px] min-[375px]:w-[264px] sm:h-[344px] sm:w-[344px] lg:h-[388px] lg:w-[388px]",
     variant: "silver",
     gyroAnim: "chrome-gyro-1 14s linear infinite",
     haloDuration: "18s",
@@ -22,8 +22,8 @@ const KINETIC_RINGS = [
   },
   {
     id: 2,
-    sizeClass: "h-[196px] w-[196px] sm:h-[254px] sm:w-[254px] lg:h-[286px] lg:w-[286px]",
-    trackClass: "h-[214px] w-[214px] sm:h-[276px] sm:w-[276px] lg:h-[310px] lg:w-[310px]",
+    sizeClass: "h-[168px] w-[168px] min-[375px]:h-[194px] min-[375px]:w-[194px] sm:h-[254px] sm:w-[254px] lg:h-[286px] lg:w-[286px]",
+    trackClass: "h-[184px] w-[184px] min-[375px]:h-[212px] min-[375px]:w-[212px] sm:h-[276px] sm:w-[276px] lg:h-[310px] lg:w-[310px]",
     variant: "champagne",
     gyroAnim: "chrome-gyro-2 11.5s linear infinite",
     haloDuration: "14s",
@@ -31,8 +31,8 @@ const KINETIC_RINGS = [
   },
   {
     id: 3,
-    sizeClass: "h-[146px] w-[146px] sm:h-[190px] sm:w-[190px] lg:h-[216px] lg:w-[216px]",
-    trackClass: "h-[162px] w-[162px] sm:h-[210px] sm:w-[210px] lg:h-[238px] lg:w-[238px]",
+    sizeClass: "h-[126px] w-[126px] min-[375px]:h-[144px] min-[375px]:w-[144px] sm:h-[190px] sm:w-[190px] lg:h-[216px] lg:w-[216px]",
+    trackClass: "h-[140px] w-[140px] min-[375px]:h-[160px] min-[375px]:w-[160px] sm:h-[210px] sm:w-[210px] lg:h-[238px] lg:w-[238px]",
     variant: "silver",
     gyroAnim: "chrome-gyro-3 9.5s linear infinite",
     haloDuration: "11s",
@@ -40,8 +40,8 @@ const KINETIC_RINGS = [
   },
   {
     id: 4,
-    sizeClass: "h-[100px] w-[100px] sm:h-[132px] sm:w-[132px] lg:h-[150px] lg:w-[150px]",
-    trackClass: "h-[116px] w-[116px] sm:h-[150px] sm:w-[150px] lg:h-[170px] lg:w-[170px]",
+    sizeClass: "h-[86px] w-[86px] min-[375px]:h-[98px] min-[375px]:w-[98px] sm:h-[132px] sm:w-[132px] lg:h-[150px] lg:w-[150px]",
+    trackClass: "h-[100px] w-[100px] min-[375px]:h-[114px] min-[375px]:w-[114px] sm:h-[150px] sm:w-[150px] lg:h-[170px] lg:w-[170px]",
     variant: "champagne",
     gyroAnim: "chrome-gyro-4 7.8s linear infinite",
     haloDuration: "9s",
@@ -146,24 +146,29 @@ export default function ChromeOrbit() {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const containerElemRef = useRef(null);
 
-  // Defer WebGL Three.js initialization until the first genuine user gesture
-  // (scroll/wheel/click/keydown) so initial load hits 0ms GPU init TBT.
+  // Upgrade to Three.js WebGL cleanly only on explicit click/key or desktop pointer enter,
+  // avoiding touchstart/wheel mid-scroll freezes on mobile devices.
   useEffect(() => {
     if (!mounted || !hasWebGL || prefersReducedMotion || enableWebGL) return;
 
     const triggerUpgrade = () => setEnableWebGL(true);
-    window.addEventListener("pointerdown", triggerUpgrade, { once: true, passive: true });
-    window.addEventListener("wheel", triggerUpgrade, { once: true, passive: true });
-    window.addEventListener("touchstart", triggerUpgrade, { once: true, passive: true });
+    const el = containerElemRef.current;
+    if (el) {
+      el.addEventListener("pointerdown", triggerUpgrade, { once: true, passive: true });
+      if (!isMobile) {
+        el.addEventListener("pointerenter", triggerUpgrade, { once: true, passive: true });
+      }
+    }
     window.addEventListener("keydown", triggerUpgrade, { once: true, passive: true });
 
     return () => {
-      window.removeEventListener("pointerdown", triggerUpgrade);
-      window.removeEventListener("wheel", triggerUpgrade);
-      window.removeEventListener("touchstart", triggerUpgrade);
+      if (el) {
+        el.removeEventListener("pointerdown", triggerUpgrade);
+        el.removeEventListener("pointerenter", triggerUpgrade);
+      }
       window.removeEventListener("keydown", triggerUpgrade);
     };
-  }, [mounted, hasWebGL, prefersReducedMotion, enableWebGL]);
+  }, [mounted, isMobile, hasWebGL, prefersReducedMotion, enableWebGL]);
 
   const toggleHalo = () => {
     setIsHalo((prev) => !prev);
@@ -211,7 +216,7 @@ export default function ChromeOrbit() {
         {/* Warm Amber-Gold Ambient Studio Halo Behind Core (zero blur filter) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-700 sm:h-96 sm:w-96 ${
+          className={`pointer-events-none absolute top-1/2 left-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-700 min-[375px]:h-72 min-[375px]:w-72 sm:h-96 sm:w-96 ${
             isHalo
               ? "scale-110 bg-[radial-gradient(circle,rgba(218,175,104,0.34)_0%,rgba(229,224,213,0.16)_42%,transparent_72%)]"
               : "scale-100 bg-[radial-gradient(circle,rgba(212,168,98,0.22)_0%,rgba(226,232,240,0.18)_42%,transparent_72%)]"
@@ -221,7 +226,7 @@ export default function ChromeOrbit() {
         {/* Faint Contact Shadow / Warm Caustics Against Ivory Background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-1/2 h-10 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(122,92,53,0.14)_0%,rgba(17,24,39,0.05)_48%,transparent_75%)] sm:w-72"
+          className="pointer-events-none absolute bottom-3 left-1/2 h-9 w-48 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(122,92,53,0.14)_0%,rgba(17,24,39,0.05)_48%,transparent_75%)] sm:bottom-4 sm:h-10 sm:w-72"
         />
 
         {/* Instant 60fps CSS 3D Chrome Orbit Stage (zero GPU context stall on boot) */}

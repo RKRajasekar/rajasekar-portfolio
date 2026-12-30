@@ -76,7 +76,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased selection:bg-[#B89768]/25 selection:text-[#7A5C35]">
+      <body className="min-h-dvh bg-[#FAF9F6] text-[#111827] antialiased selection:bg-[#B89768]/25 selection:text-[#7A5C35]">
         <ScrollProgress />
         <CursorGlow />
         {children}

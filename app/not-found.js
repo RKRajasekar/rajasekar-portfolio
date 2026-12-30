@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F6] px-4 text-center text-[#111827]">
+    <main className="flex min-h-dvh flex-col items-center justify-center bg-[#FAF9F6] px-4 text-center text-[#111827]">
       <div className="glass-card max-w-md rounded-3xl p-8">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7A5C35]">
           Error 404

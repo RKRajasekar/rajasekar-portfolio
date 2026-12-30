@@ -102,7 +102,7 @@ export default function StippleHeading({
       if (!offCtx) return;
 
       const fontSize =
-        width < 480 ? 30 : width < 768 ? 48 : width < 1024 ? 60 : 68;
+        width < 360 ? 25 : width < 480 ? 30 : width < 768 ? 48 : width < 1024 ? 60 : 68;
       const lineHeight = Math.round(fontSize * 1.16);
       const computedFont = getComputedStyle(stage).fontFamily || "sans-serif";
 
@@ -337,7 +337,7 @@ export default function StippleHeading({
       >
         <h2
           aria-hidden="true"
-          className="invisible px-3 text-[1.875rem] leading-[1.16] font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+          className="invisible px-3 text-[1.6rem] leading-[1.16] font-extrabold tracking-tight min-[375px]:text-[1.875rem] sm:text-5xl md:text-6xl lg:text-[4.25rem]"
         >
           {title}
         </h2>

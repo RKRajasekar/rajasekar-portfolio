@@ -133,7 +133,7 @@ export default function GlitchHeading({
             transformStyle: "preserve-3d",
             transform: `rotateY(${tiltY}deg)`,
           }}
-          className="relative text-3xl leading-[1.15] font-extrabold tracking-tight text-[#111827] transition-transform duration-150 sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+          className="relative max-w-full text-2xl leading-[1.15] font-extrabold tracking-tight text-[#111827] transition-transform duration-150 min-[375px]:text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem]"
         >
           <span className="sr-only">{title}</span>
 

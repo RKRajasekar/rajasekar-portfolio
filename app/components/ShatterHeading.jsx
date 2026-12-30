@@ -193,7 +193,7 @@ export default function ShatterHeading({
         onPointerLeave={handlePointerLeave}
         onClick={triggerShatter}
         onKeyDown={handleKeyDown}
-        className="group relative mx-auto inline-block w-full max-w-3xl cursor-pointer select-none px-3 py-4 outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#B89768]/60"
+        className="group relative mx-auto inline-block w-full max-w-3xl cursor-pointer select-none overflow-hidden px-3 py-4 outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#B89768]/60"
       >
         {/* Glowing Hairline Crack Network Underneath */}
         {shouldMountShards && (
@@ -237,7 +237,7 @@ export default function ShatterHeading({
           aria-hidden="true"
           className={`${
             shouldMountShards ? "invisible" : ""
-          } bg-gradient-to-r from-[#111827] via-[#1F2937] to-[#7A5C35] bg-clip-text text-3xl font-black tracking-[0.08em] text-transparent uppercase sm:text-5xl md:text-6xl`}
+          } bg-gradient-to-r from-[#111827] via-[#1F2937] to-[#7A5C35] bg-clip-text text-[1.65rem] font-black tracking-[0.06em] text-transparent uppercase min-[375px]:text-3xl sm:text-5xl sm:tracking-[0.08em] md:text-6xl`}
         >
           {title}
         </h2>
@@ -331,7 +331,7 @@ export default function ShatterHeading({
               />
 
               {/* Headline Text Layer Inside This Shard */}
-              <span className="relative z-10 bg-gradient-to-r from-[#111827] via-[#1F2937] to-[#7A5C35] bg-clip-text text-3xl font-black tracking-[0.08em] text-transparent uppercase drop-shadow-[0_4px_14px_rgba(17,24,39,0.08)] sm:text-5xl md:text-6xl">
+              <span className="relative z-10 bg-gradient-to-r from-[#111827] via-[#1F2937] to-[#7A5C35] bg-clip-text text-[1.65rem] font-black tracking-[0.06em] text-transparent uppercase drop-shadow-[0_4px_14px_rgba(17,24,39,0.08)] min-[375px]:text-3xl sm:text-5xl sm:tracking-[0.08em] md:text-6xl">
                 {title}
               </span>
 

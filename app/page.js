@@ -13,7 +13,7 @@ const Footer = dynamic(() => import("./components/Footer"));
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#FAF9F6] text-[#111827]">
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-[#FAF9F6] text-[#111827]">
       {/* Subtle Studio Paper Grid & Warm Natural Ambient Lighting */}
       <div
         aria-hidden="true"

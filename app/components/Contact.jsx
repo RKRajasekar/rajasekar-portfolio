@@ -144,7 +144,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="cv-auto relative border-t border-[#111827]/8 py-24 sm:py-28"
+      className="relative overflow-x-clip border-t border-[#111827]/8 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <GravityLettersHeading
@@ -238,7 +238,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </a>
@@ -247,14 +247,14 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${personalInfo.email}`}
                   aria-label="Email"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:-translate-y-0.5 hover:border-[#B89768] hover:text-[#111827]"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -294,7 +294,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     aria-invalid={!!errors.name}
-                    className={`w-full rounded-xl border bg-white/85 px-4 py-3 text-sm text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-white/85 px-4 py-3 text-base text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 sm:text-sm ${
                       errors.name
                         ? "border-rose-500/70 focus:ring-rose-500/20"
                         : "border-[#E5E7EB] focus:border-[#B89768] focus:ring-[#B89768]/20"
@@ -322,7 +322,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     aria-invalid={!!errors.email}
-                    className={`w-full rounded-xl border bg-white/85 px-4 py-3 text-sm text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 ${
+                    className={`w-full rounded-xl border bg-white/85 px-4 py-3 text-base text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 sm:text-sm ${
                       errors.email
                         ? "border-rose-500/70 focus:ring-rose-500/20"
                         : "border-[#E5E7EB] focus:border-[#B89768] focus:ring-[#B89768]/20"
@@ -351,7 +351,7 @@ export default function Contact() {
                   value={formData.subject}
                   onChange={handleChange}
                   aria-invalid={!!errors.subject}
-                  className={`w-full rounded-xl border bg-white/85 px-4 py-3 text-sm text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 ${
+                  className={`w-full rounded-xl border bg-white/85 px-4 py-3 text-base text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 sm:text-sm ${
                     errors.subject
                       ? "border-rose-500/70 focus:ring-rose-500/20"
                       : "border-[#E5E7EB] focus:border-[#B89768] focus:ring-[#B89768]/20"
@@ -379,7 +379,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   aria-invalid={!!errors.message}
-                  className={`w-full resize-y rounded-xl border bg-white/85 px-4 py-3 text-sm text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 ${
+                  className={`w-full resize-y rounded-xl border bg-white/85 px-4 py-3 text-base text-[#111827] placeholder-[#9CA3AF] outline-none transition focus:ring-2 sm:text-sm ${
                     errors.message
                       ? "border-rose-500/70 focus:ring-rose-500/20"
                       : "border-[#E5E7EB] focus:border-[#B89768] focus:ring-[#B89768]/20"
@@ -424,7 +424,7 @@ export default function Contact() {
             transition={{ duration: 0.25 }}
             role="status"
             aria-live="polite"
-            className={`fixed right-5 bottom-5 z-50 flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3.5 shadow-xl backdrop-blur-xl ${
+            className={`fixed right-4 bottom-4 left-4 z-50 flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3.5 shadow-xl backdrop-blur-xl sm:right-5 sm:bottom-5 sm:left-auto ${
               toast.type === "success"
                 ? "border-emerald-500/30 bg-emerald-50/95 text-emerald-950"
                 : "border-rose-500/30 bg-rose-50/95 text-rose-950"
