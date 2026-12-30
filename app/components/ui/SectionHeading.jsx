@@ -10,7 +10,7 @@ export default function SectionHeading({ eyebrow, title, subtitle }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="mx-auto mb-14 max-w-2xl text-center"
+      className="mx-auto mb-14 max-w-3xl text-center"
     >
       {eyebrow && (
         <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#3B483B]">
@@ -18,7 +18,7 @@ export default function SectionHeading({ eyebrow, title, subtitle }) {
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl md:text-5xl">
+      <h2 className="text-2xl font-extrabold tracking-tight text-[#111827] min-[375px]:text-3xl sm:text-4xl md:text-5xl">
         {title}
       </h2>
       <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-[#B89768] to-[#7A5C35]" />

@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./ui/BrandIcons";
-import GravityLettersHeading from "./GravityLettersHeading";
+import SectionHeading from "./ui/SectionHeading";
 import { personalInfo } from "@/data/portfolio";
 
 const GlobeCanvas = dynamic(() => import("./canvas/GlobeCanvas"), {
@@ -142,7 +142,7 @@ export default function Contact() {
       className="relative overflow-x-clip border-t border-[#111827]/8 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <GravityLettersHeading
+        <SectionHeading
           eyebrow="Get In Touch"
           title="Let's Build Something Together"
           subtitle="Have a project, internship, or full-time role in mind? Send a message directly to my Gmail inbox."

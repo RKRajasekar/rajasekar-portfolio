@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Layers, Server, Database, Wrench } from "lucide-react";
-import StippleHeading from "./StippleHeading";
+import SectionHeading from "./ui/SectionHeading";
 import TiltCard from "./ui/TiltCard";
 import { skillCategories } from "@/data/portfolio";
 
@@ -28,7 +28,7 @@ export default function Skills() {
       className="relative overflow-x-clip border-t border-[#111827]/8 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <StippleHeading
+        <SectionHeading
           eyebrow="Tech Stack"
           title="Interactive Skills & Capabilities"
           subtitle="Explore my core technologies across Frontend, Backend, Databases, and Developer Tools."
