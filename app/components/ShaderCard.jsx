@@ -49,78 +49,92 @@ export default function ShaderCard({
 
   // Pause flame loop when offscreen
   useEffect(() => {
-    if (!cardRef.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisibleRef.current = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(cardRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // Procedural rising flame shader loop on low-res GPU-blurred canvas
-  useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const card = cardRef.current;
+    if (!canvas || !card) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const isSmallScreen = window.innerWidth < 768;
-    const w = isSmallScreen ? 44 : 64;
-    const h = isSmallScreen ? 30 : 44;
+    const w = isSmallScreen ? 40 : 56;
+    const h = isSmallScreen ? 28 : 40;
     canvas.width = w;
     canvas.height = h;
 
     const imgData = ctx.createImageData(w, h);
     const data = imgData.data;
 
+    // Precompute row & column falloff profiles outside the animation loop
+    const vArr = new Float32Array(h);
+    const oneMinusVPow = new Float32Array(h);
+    const oneMinusVEdge = new Float32Array(h);
+    for (let py = 0; py < h; py++) {
+      const v = 1 - py / (h - 1);
+      vArr[py] = v;
+      oneMinusVPow[py] = Math.pow(1 - v, 1.35) * 0.78 - v * 0.45;
+      oneMinusVEdge[py] = 1 - v * 0.55;
+    }
+
+    const uArr = new Float32Array(w);
+    const edgeArr = new Float32Array(w);
+    for (let px = 0; px < w; px++) {
+      const u = px / (w - 1);
+      uArr[px] = u;
+      edgeArr[px] = Math.pow(Math.abs(u - 0.5) * 2, 1.35) * 0.32;
+    }
+
     let animId = 0;
     let time = index * 1.7;
     let lastFrame = performance.now();
-    const frameIntervalMs = isSmallScreen ? 33 : 16; // 30fps mobile, 60fps desktop
+    let hasDrawnOnce = false;
+    const frameIntervalMs = isSmallScreen ? 44 : 28;
+
+    const stopLoop = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
 
     const renderFlame = (now) => {
+      if (!isVisibleRef.current) {
+        animId = 0;
+        return;
+      }
       animId = requestAnimationFrame(renderFlame);
 
-      if (!isVisibleRef.current) return;
-      if (reducedMotion && time > index * 1.7 + 0.01) return;
+      if (reducedMotion && hasDrawnOnce) {
+        stopLoop();
+        return;
+      }
 
       const elapsed = now - lastFrame;
-      if (elapsed < frameIntervalMs) return;
+      if (hasDrawnOnce && elapsed < frameIntervalMs) return;
       lastFrame = now;
+      hasDrawnOnce = true;
 
       const hoverBoost = isHoveredRef.current ? 1.0 : 0.0;
       const dt = Math.min(elapsed, 50) * 0.001;
       time += dt * (1.25 + hoverBoost * 1.15);
+      const scale = 0.95 + hoverBoost * 0.32;
 
       for (let py = 0; py < h; py++) {
-        // v = 0 at bottom (hot base), 1 at top (fading wisps)
-        const v = 1 - py / (h - 1);
+        const v = vArr[py];
+        const rowBase = oneMinusVPow[py];
+        const rowEdge = oneMinusVEdge[py];
+        const waveV = Math.sin(v * 5.0 - time * 2.4) * 1.4;
 
         for (let px = 0; px < w; px++) {
-          const u = px / (w - 1);
-
-          // Multi-octave turbulent rising flame field
-          const n1 = Math.sin(u * 8.5 + Math.sin(v * 5.0 - time * 2.4) * 1.4 + time * 0.7);
-          const n2 = Math.cos((u * 13.0 - v * 6.5) + time * 3.1);
+          const u = uArr[px];
+          const n1 = Math.sin(u * 8.5 + waveV + time * 0.7);
+          const n2 = Math.cos(u * 13.0 - v * 6.5 + time * 3.1);
           const n3 = Math.sin((u + v) * 17.0 - time * 4.2);
           const turbulence = (n1 * 0.5 + n2 * 0.32 + n3 * 0.18 + 1) * 0.5;
 
-          // Concentrate rising flame intensity along bottom & border halo
-          const edgeFocus = Math.pow(Math.abs(u - 0.5) * 2, 1.35) * 0.32;
-          const heightProfile = Math.pow(1 - v, 1.35) + edgeFocus * (1 - v * 0.55);
-          const flame = Math.max(
-            0,
-            Math.min(
-              1.25,
-              (heightProfile * 0.78 + turbulence * 0.42 - v * 0.45) *
-                (0.95 + hoverBoost * 0.32)
-            )
-          );
+          const baseProfile = rowBase + edgeArr[px] * rowEdge;
+          const rawFlame = (baseProfile + turbulence * 0.42) * scale;
+          const flame = rawFlame < 0 ? 0 : rawFlame > 1.25 ? 1.25 : rawFlame;
 
-          // Studio Ivory -> Warm Sage -> Champagne Gold -> Amber Core
           let r = 250;
           let g = 249;
           let b = 246;
@@ -129,21 +143,18 @@ export default function ShaderCard({
           if (flame > 0.18) {
             const t = Math.min(1, (flame - 0.18) / 0.85);
             if (t < 0.45) {
-              // Muted sage-stone aura (#D4D8CE -> #B89768)
               const k = t / 0.45;
               r = 212 - k * 28;
               g = 216 - k * 65;
               b = 206 - k * 102;
               a = 70 + k * 85;
             } else if (t < 0.8) {
-              // Champagne bronze (#B89768 -> #D4A862)
               const k = (t - 0.45) / 0.35;
               r = 184 + k * 28;
               g = 151 + k * 17;
               b = 104 - k * 6;
               a = 155 + k * 60;
             } else {
-              // Warm pearl-amber highlight (#D4A862 -> #F5E6CC)
               const k = (t - 0.8) / 0.2;
               r = 212 + k * 33;
               g = 168 + k * 62;
@@ -163,9 +174,30 @@ export default function ShaderCard({
       ctx.putImageData(imgData, 0, 0);
     };
 
-    animId = requestAnimationFrame(renderFlame);
+    const startLoop = () => {
+      if (!animId) {
+        lastFrame = performance.now();
+        animId = requestAnimationFrame(renderFlame);
+      }
+    };
 
-    return () => cancelAnimationFrame(animId);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "200px 0px", threshold: 0.01 }
+    );
+    observer.observe(card);
+
+    return () => {
+      observer.disconnect();
+      stopLoop();
+    };
   }, [index, reducedMotion]);
 
   const handlePointerMove = (e) => {

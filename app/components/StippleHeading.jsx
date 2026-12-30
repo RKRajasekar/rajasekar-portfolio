@@ -11,21 +11,31 @@ const MARBLED_PALETTE = [
   [59, 72, 59],    // Muted Olive Sage (#3B483B)
 ];
 
+// Precompute 64 marbled-ink color strings once at module load (0 GC per frame)
+const MARBLED_LUT_SIZE = 64;
+const MARBLED_LUT = Array.from({ length: MARBLED_LUT_SIZE }, (_, idx) => {
+  const t = idx / MARBLED_LUT_SIZE;
+  const scaled = t * (MARBLED_PALETTE.length - 1);
+  const i = Math.floor(scaled);
+  const f = scaled - i;
+  const c1 = MARBLED_PALETTE[i];
+  const c2 = MARBLED_PALETTE[(i + 1) % MARBLED_PALETTE.length];
+  const r = Math.round(c1[0] + (c2[0] - c1[0]) * f);
+  const g = Math.round(c1[1] + (c2[1] - c1[1]) * f);
+  const b = Math.round(c1[2] + (c2[2] - c1[2]) * f);
+  return `rgb(${r}, ${g}, ${b})`;
+});
+
 function sampleMarbledColor(x, y, time, dispNorm) {
   const swirl =
     Math.sin(x * 0.018 + time * 0.75 + Math.cos(y * 0.028 - time * 0.45) * 1.8) +
     Math.cos((x - y) * 0.015 - time * 0.55);
   const t = ((swirl + 2) / 4 + dispNorm * 0.35) % 1;
-  const scaled = Math.max(0, Math.min(0.999, t)) * (MARBLED_PALETTE.length - 1);
-  const i = Math.floor(scaled);
-  const f = scaled - i;
-  const c1 = MARBLED_PALETTE[i];
-  const c2 = MARBLED_PALETTE[(i + 1) % MARBLED_PALETTE.length];
-
-  const r = Math.round(c1[0] + (c2[0] - c1[0]) * f);
-  const g = Math.round(c1[1] + (c2[1] - c1[1]) * f);
-  const b = Math.round(c1[2] + (c2[2] - c1[2]) * f);
-  return `rgb(${r}, ${g}, ${b})`;
+  const lutIndex = Math.max(
+    0,
+    Math.min(MARBLED_LUT_SIZE - 1, Math.floor(t * MARBLED_LUT_SIZE))
+  );
+  return MARBLED_LUT[lutIndex];
 }
 
 /**
@@ -48,7 +58,7 @@ export default function StippleHeading({
     vx: 0,
     vy: 0,
   });
-  const isVisibleRef = useRef(true);
+  const isVisibleRef = useRef(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -59,23 +69,11 @@ export default function StippleHeading({
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Pause animation loop when offscreen for optimal 60fps page performance
   useEffect(() => {
-    if (!wrapperRef.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisibleRef.current = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(wrapperRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
+    const wrapper = wrapperRef.current;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
-    if (!stage || !canvas) return;
+    if (!wrapper || !stage || !canvas) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -83,6 +81,8 @@ export default function StippleHeading({
     let animId = 0;
     let width = 0;
     let height = 0;
+    let hasBuilt = false;
+    let lastFrameTime = 0;
 
     const buildParticles = () => {
       const rect = stage.getBoundingClientRect();
@@ -135,7 +135,8 @@ export default function StippleHeading({
       });
 
       const imageData = offCtx.getImageData(0, 0, width, height).data;
-      const step = 2;
+      const step = width < 640 ? 3 : 2;
+      const radiusScale = width < 640 ? 1.38 : 1.0;
       const sampled = [];
 
       for (let y = 0; y < height; y += step) {
@@ -152,27 +153,41 @@ export default function StippleHeading({
               y: jy,
               vx: 0,
               vy: 0,
-              radius: 1.0 + jitter * 0.35,
+              radius: (1.0 + jitter * 0.35) * radiusScale,
             });
           }
         }
       }
 
       particlesRef.current = sampled;
+      hasBuilt = true;
     };
 
-    buildParticles();
-
     const resizeObserver = new ResizeObserver(() => {
-      buildParticles();
+      if (hasBuilt) buildParticles();
     });
     resizeObserver.observe(stage);
 
     const startTime = performance.now();
 
+    const stopLoop = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
     const renderFrame = (now) => {
+      if (!isVisibleRef.current) {
+        animId = 0;
+        return;
+      }
       animId = requestAnimationFrame(renderFrame);
-      if (!isVisibleRef.current) return;
+
+      // Throttle idle swirl slightly (~30fps when pointer inactive, 60fps during interaction)
+      const minInterval = pointerRef.current.active ? 15 : 32;
+      if (now - lastFrameTime < minInterval) return;
+      lastFrameTime = now;
 
       const time = (now - startTime) * 0.001;
       ctx.clearRect(0, 0, width, height);
@@ -234,10 +249,29 @@ export default function StippleHeading({
       ptr.vy *= 0.78;
     };
 
-    animId = requestAnimationFrame(renderFrame);
+    const startLoop = () => {
+      if (!animId) {
+        animId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          if (!hasBuilt) buildParticles();
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "300px 0px", threshold: 0.01 }
+    );
+    observer.observe(wrapper);
 
     return () => {
-      cancelAnimationFrame(animId);
+      observer.disconnect();
+      stopLoop();
       resizeObserver.disconnect();
     };
   }, [title, reducedMotion]);

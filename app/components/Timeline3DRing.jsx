@@ -12,6 +12,7 @@ import {
   useMotionValue,
   useTransform,
   useAnimationFrame,
+  useInView,
   animate,
 } from "framer-motion";
 import {
@@ -207,6 +208,7 @@ export default function Timeline3DRing({ items = [] }) {
   const stageRef = useRef(null);
   const ringAngleMV = useMotionValue(0);
   const activeAnimRef = useRef(null);
+  const isStageInView = useInView(stageRef, { amount: 0.05 });
 
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -271,6 +273,7 @@ export default function Timeline3DRing({ items = [] }) {
   }, []);
 
   const isPaused =
+    !isStageInView ||
     total <= 1 ||
     !autoRotate ||
     hoveredIndex !== null ||
@@ -468,7 +471,7 @@ export default function Timeline3DRing({ items = [] }) {
           <ChevronLeft className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0.5">
           {items.map((item, idx) => {
             const active = frontIndex === idx;
             return (
@@ -477,12 +480,16 @@ export default function Timeline3DRing({ items = [] }) {
                 type="button"
                 onClick={() => rotateToIndex(idx)}
                 aria-label={`Rotate to ${item.title}`}
-                className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
-                  active
-                    ? "w-8 bg-gradient-to-r from-[#B89768] to-[#7A5C35]"
-                    : "w-2.5 bg-[#D1D5DB] hover:bg-[#9CA3AF]"
-                }`}
-              />
+                className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-full px-1"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                    active
+                      ? "w-8 bg-gradient-to-r from-[#B89768] to-[#7A5C35]"
+                      : "w-2.5 bg-[#D1D5DB] hover:bg-[#9CA3AF]"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

@@ -94,6 +94,106 @@
   background-size: 48px 48px;
 }
 
+/* Below-the-fold layout/paint skipping until scrolled near viewport */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 820px;
+}
+
+/* Domino Lettering 3D extrusion bevels via CSS pseudo-elements (saves 66 DOM nodes) */
+.domino-char {
+  position: relative;
+}
+.domino-char::before,
+.domino-char::after {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: color 200ms ease;
+}
+.domino-char::before {
+  transform: translate3d(-2px, 3px, -6px);
+  color: #d4cec2;
+}
+.domino-char::after {
+  transform: translate3d(-1px, 1.5px, -3px);
+  color: #a39b8b;
+}
+.domino-char[data-lit="true"]::before {
+  color: rgba(184, 151, 104, 0.75);
+}
+.domino-char[data-lit="true"]::after {
+  color: rgba(122, 92, 53, 0.75);
+}
+
+/* 60fps GPU-only Chrome Orbit 3D Gyroscope Animations */
+@keyframes chrome-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes chrome-gyro-1 {
+  0% {
+    transform: rotateX(48deg) rotateY(16deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(62deg) rotateY(-24deg) rotateZ(180deg);
+  }
+  100% {
+    transform: rotateX(48deg) rotateY(16deg) rotateZ(360deg);
+  }
+}
+
+@keyframes chrome-gyro-2 {
+  0% {
+    transform: rotateX(-40deg) rotateY(58deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(36deg) rotateY(-46deg) rotateZ(-180deg);
+  }
+  100% {
+    transform: rotateX(-40deg) rotateY(58deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes chrome-gyro-3 {
+  0% {
+    transform: rotateX(26deg) rotateY(-44deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(-52deg) rotateY(42deg) rotateZ(180deg);
+  }
+  100% {
+    transform: rotateX(26deg) rotateY(-44deg) rotateZ(360deg);
+  }
+}
+
+@keyframes chrome-gyro-4 {
+  0% {
+    transform: rotateX(-52deg) rotateY(-26deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(48deg) rotateY(34deg) rotateZ(-180deg);
+  }
+  100% {
+    transform: rotateX(-52deg) rotateY(-26deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes chrome-halo-spin {
+  from {
+    transform: rotateX(64deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(64deg) rotateZ(360deg);
+  }
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -47,7 +47,8 @@ export default function GravityLettersHeading({
     moved: false,
   });
   const lastSliceTimeRef = useRef(0);
-  const isVisibleRef = useRef(true);
+  const isVisibleRef = useRef(false);
+  const wakeLoopRef = useRef(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -59,21 +60,10 @@ export default function GravityLettersHeading({
   }, []);
 
   useEffect(() => {
-    if (!wrapperRef.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisibleRef.current = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(wrapperRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
+    const wrapper = wrapperRef.current;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
-    if (!stage || !canvas) return;
+    if (!wrapper || !stage || !canvas) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -81,6 +71,7 @@ export default function GravityLettersHeading({
     let animId = 0;
     let width = 0;
     let height = 0;
+    let hasBuilt = false;
 
     const buildGlyphSand = () => {
       const rect = stage.getBoundingClientRect();
@@ -135,7 +126,8 @@ export default function GravityLettersHeading({
       });
 
       const imageData = offCtx.getImageData(0, 0, width, height).data;
-      const step = 2;
+      const step = width < 640 ? 3 : 2;
+      const sizeScale = width < 640 ? 1.32 : 1.0;
       const sand = [];
       let seedCounter = 1;
 
@@ -178,7 +170,7 @@ export default function GravityLettersHeading({
               pourAt: 0,
               color,
               shadowColor,
-              size: 1.45 + n1 * 0.45,
+              size: (1.45 + n1 * 0.45) * sizeScale,
               pileHeight: n2 * 8,
               jitter: n1,
             });
@@ -187,23 +179,34 @@ export default function GravityLettersHeading({
       }
 
       particlesRef.current = sand;
+      hasBuilt = true;
     };
 
-    buildGlyphSand();
-
     const resizeObserver = new ResizeObserver(() => {
-      buildGlyphSand();
+      if (hasBuilt) {
+        buildGlyphSand();
+        startLoop();
+      }
     });
     resizeObserver.observe(stage);
 
     let lastTime = performance.now();
 
+    const stopLoop = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
     const renderFrame = (now) => {
-      animId = requestAnimationFrame(renderFrame);
       const rawDt = now - lastTime;
       lastTime = now;
 
-      if (!isVisibleRef.current) return;
+      if (!isVisibleRef.current || !hasBuilt) {
+        animId = 0;
+        return;
+      }
 
       const dtScale = Math.min(rawDt / 16.667, 2.2);
       ctx.clearRect(0, 0, width, height);
@@ -216,6 +219,7 @@ export default function GravityLettersHeading({
         timeSinceSlice > 1650;
 
       const particles = particlesRef.current;
+      let anyActive = false;
 
       // 1. Update & Draw subtle 3D depth shadow for home particles + active sand physics
       for (let i = 0; i < particles.length; i++) {
@@ -285,10 +289,11 @@ export default function GravityLettersHeading({
           }
         }
 
-        // Subtle 3D extruded shadow layer for resting particles
         if (p.state === "home") {
           ctx.fillStyle = p.shadowColor;
           ctx.fillRect(p.x + 1.0, p.y + 1.8, p.size, p.size);
+        } else {
+          anyActive = true;
         }
 
         ctx.fillStyle = p.color;
@@ -307,6 +312,10 @@ export default function GravityLettersHeading({
         if (trail[i].life <= 0) {
           trail.splice(i, 1);
         }
+      }
+
+      if (trail.length > 0) {
+        anyActive = true;
       }
 
       if (trail.length > 1) {
@@ -337,12 +346,41 @@ export default function GravityLettersHeading({
         }
         ctx.restore();
       }
+
+      // Sleep rAF completely once all sand rests at home with no active trail
+      if (anyActive || pointerRef.current.isDown) {
+        animId = requestAnimationFrame(renderFrame);
+      } else {
+        animId = 0;
+      }
     };
 
-    animId = requestAnimationFrame(renderFrame);
+    const startLoop = () => {
+      if (!animId && isVisibleRef.current && hasBuilt) {
+        lastTime = performance.now();
+        animId = requestAnimationFrame(renderFrame);
+      }
+    };
+    wakeLoopRef.current = startLoop;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          if (!hasBuilt) buildGlyphSand();
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: "350px 0px", threshold: 0.01 }
+    );
+    observer.observe(wrapper);
 
     return () => {
-      cancelAnimationFrame(animId);
+      wakeLoopRef.current = null;
+      observer.disconnect();
+      stopLoop();
       resizeObserver.disconnect();
     };
   }, [title, reducedMotion]);
@@ -373,6 +411,7 @@ export default function GravityLettersHeading({
         p.pourAt = now + 1650 + p.jitter * 450;
       }
     }
+    if (wakeLoopRef.current) wakeLoopRef.current();
   };
 
   const getLocalCoords = (e) => {
@@ -395,6 +434,7 @@ export default function GravityLettersHeading({
       moved: false,
     };
     trailRef.current.push({ x, y, life: 1 });
+    if (wakeLoopRef.current) wakeLoopRef.current();
   };
 
   const handlePointerMove = (e) => {

@@ -28,13 +28,14 @@ export default function Hero() {
 
   useEffect(() => {
     const currentRole = personalInfo.roles[roleIndex];
-    const speed = isDeleting ? 42 : 78;
+    const isComplete = !isDeleting && typedText.length === currentRole.length;
+    const speed = isComplete ? 1500 : isDeleting ? 42 : 78;
 
     const timer = setTimeout(() => {
       if (!isDeleting && typedText.length < currentRole.length) {
         setTypedText(currentRole.slice(0, typedText.length + 1));
-      } else if (!isDeleting && typedText.length === currentRole.length) {
-        setTimeout(() => setIsDeleting(true), 1500);
+      } else if (isComplete) {
+        setIsDeleting(true);
       } else if (isDeleting && typedText.length > 0) {
         setTypedText(currentRole.slice(0, typedText.length - 1));
       } else if (isDeleting && typedText.length === 0) {
@@ -59,73 +60,48 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 sm:pt-28"
     >
-      {/* Subtle Studio Ivory Ambient Glows */}
+      {/* Subtle Studio Ivory Ambient Glows (pure radial gradient, zero filter blur layer) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[#E8DEC8]/35 blur-[130px]"
+        className="pointer-events-none absolute -top-24 left-1/4 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(232,222,200,0.42)_0%,transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-1/4 h-96 w-96 rounded-full bg-[#E6E8E2]/45 blur-[140px]"
+        className="pointer-events-none absolute bottom-4 right-1/4 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(230,232,226,0.52)_0%,transparent_70%)]"
       />
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Left: Typography & CTAs */}
+        {/* Left: Typography & CTAs (opacity:1 from SSR so LCP paints immediately) */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ y: 14 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6"
         >
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.12, duration: 0.5 }}
-            className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#3B483B]"
-          >
+          <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#3B483B]">
             <ChevronRight className="h-3.5 w-3.5 stroke-[2.5]" />
             Available for Full Stack Roles
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl md:text-6xl"
-          >
+          <h1 className="text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl md:text-6xl">
             Hi, I&apos;m{" "}
             <span className="text-gradient block sm:inline">
               {personalInfo.name}
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Animated Typing Role in Crisp Monospace */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.32, duration: 0.6 }}
-            className="mt-4 flex min-h-[2.4rem] items-center font-mono text-lg font-semibold text-[#1F2937] sm:text-2xl"
-          >
+          <div className="mt-4 flex min-h-[2.4rem] items-center font-mono text-lg font-semibold text-[#1F2937] sm:text-2xl">
             <span>{typedText}</span>
             <span className="ml-1 inline-block h-6 w-[2.5px] animate-pulse rounded-full bg-[#7A5C35]" />
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.42, duration: 0.6 }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#374151] sm:text-lg"
-          >
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#374151] sm:text-lg">
             {personalInfo.headlineBio}
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.52, duration: 0.6 }}
-            className="mt-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row"
-          >
+          <div className="mt-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row">
             <button
               type="button"
               onClick={() => scrollTo("projects")}
@@ -142,15 +118,10 @@ export default function Hero() {
             >
               Contact Me
             </button>
-          </motion.div>
+          </div>
 
           {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.65, duration: 0.6 }}
-            className="mt-9 flex items-center gap-4"
-          >
+          <div className="mt-9 flex items-center gap-4">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#6B7280]">
               Connect
             </span>
@@ -182,14 +153,14 @@ export default function Hero() {
                 <Mail className="h-4 w-4" />
               </a>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Right: Interactive Chrome Orbit Gyroscope */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ scale: 0.96 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="order-1 relative flex flex-col items-center justify-center lg:order-2 lg:col-span-6"
         >
           <div className="relative h-[330px] w-full sm:h-[420px] lg:h-[520px]">

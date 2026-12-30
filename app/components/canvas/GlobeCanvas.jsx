@@ -6,6 +6,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { useDeviceCapabilities } from "@/app/hooks/useDeviceCapabilities";
+import { useNearViewport } from "@/app/hooks/useNearViewport";
 import WebGLErrorBoundary from "@/app/components/ui/WebGLErrorBoundary";
 
 function InteractiveGlobe({ simplified = false }) {
@@ -70,7 +71,6 @@ function CenterProfileImage() {
             fill
             sizes="128px"
             className="object-cover"
-            priority
           />
         </div>
       </div>
@@ -104,6 +104,10 @@ function GlobeFallback() {
 export default function GlobeCanvas() {
   const { mounted, isMobile, prefersReducedMotion, hasWebGL } =
     useDeviceCapabilities();
+  const [containerRef, isVisible] = useNearViewport({
+    rootMargin: "250px 0px",
+    once: false,
+  });
 
   if (!mounted || !hasWebGL || prefersReducedMotion) {
     return <GlobeFallback />;
@@ -111,15 +115,19 @@ export default function GlobeCanvas() {
 
   return (
     <WebGLErrorBoundary fallback={<GlobeFallback />}>
-      <div className="relative h-full w-full cursor-grab active:cursor-grabbing">
+      <div
+        ref={containerRef}
+        className="relative h-full w-full cursor-grab active:cursor-grabbing"
+      >
         {/* Centered Profile Photo Inside the 3D Globe */}
         <CenterProfileImage />
 
-        {/* Transparent 3D WebGL Globe Layer */}
+        {/* Transparent 3D WebGL Globe Layer (paused automatically offscreen) */}
         <div className="relative z-10 h-full w-full">
           <Canvas
+            frameloop={isVisible ? "always" : "never"}
             camera={{ position: [0, 0, 4.4], fov: 45 }}
-            dpr={isMobile ? [1, 1.25] : [1, 2]}
+            dpr={isMobile ? 1 : [1, 1.5]}
             gl={{
               antialias: !isMobile,
               alpha: true,

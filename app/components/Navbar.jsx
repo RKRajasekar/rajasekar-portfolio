@@ -19,26 +19,45 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
+    let rafId = 0;
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-
-      const sections = navLinks.map((l) => l.href.replace("#", ""));
-      let current = "";
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 140 && rect.bottom >= 140) {
-            current = id;
-          }
-        }
-      }
-      setActiveSection(current);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const nextScrolled = window.scrollY > 24;
+        setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      });
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+
+    // Observe sections asynchronously via IntersectionObserver (zero forced reflow)
+    let observer = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+              break;
+            }
+          }
+        },
+        { rootMargin: "-140px 0px -65% 0px", threshold: 0.01 }
+      );
+
+      for (const l of navLinks) {
+        const el = document.getElementById(l.href.replace("#", ""));
+        if (el) observer.observe(el);
+      }
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   const handleLinkClick = (e, href) => {

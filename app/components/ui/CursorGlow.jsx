@@ -53,7 +53,7 @@ export default function CursorGlow() {
           background:
             "radial-gradient(circle, rgba(184,151,104,0.14) 0%, rgba(214,209,198,0.08) 42%, rgba(250,249,246,0) 70%)",
         }}
-        className="h-[420px] w-[420px] rounded-full blur-xl will-change-transform"
+        className="h-[420px] w-[420px] rounded-full will-change-transform"
       />
     </motion.div>
   );

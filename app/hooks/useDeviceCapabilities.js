@@ -12,21 +12,13 @@ export function useDeviceCapabilities() {
   });
 
   useEffect(() => {
-    const checkWebGL = () => {
-      try {
-        const canvas = document.createElement("canvas");
-        return !!(
-          window.WebGLRenderingContext &&
-          (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
-        );
-      } catch {
-        return false;
-      }
-    };
-
     const mobileQuery = window.matchMedia("(max-width: 768px)");
     const touchQuery = window.matchMedia("(pointer: coarse)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Lightweight check without spawning a throwaway WebGL context on the main thread;
+    // WebGLErrorBoundary handles context-creation failures gracefully if GPU is unavailable.
+    const hasWebGL = typeof window.WebGLRenderingContext !== "undefined";
 
     const update = () => {
       setCapabilities({
@@ -34,7 +26,7 @@ export function useDeviceCapabilities() {
         isMobile: mobileQuery.matches,
         isTouch: touchQuery.matches,
         prefersReducedMotion: motionQuery.matches,
-        hasWebGL: checkWebGL(),
+        hasWebGL,
       });
     };
 

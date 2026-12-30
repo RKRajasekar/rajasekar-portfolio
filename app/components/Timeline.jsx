@@ -12,7 +12,7 @@ export default function Timeline() {
   return (
     <section
       id="timeline"
-      className="relative border-t border-[#111827]/8 py-24 sm:py-28"
+      className="cv-auto relative border-t border-[#111827]/8 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScatterHeading

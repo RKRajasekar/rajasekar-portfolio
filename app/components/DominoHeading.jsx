@@ -257,29 +257,11 @@ export default function DominoHeading({
                       transformStyle: "preserve-3d",
                       transformOrigin: "78% 88%",
                     }}
-                    className="relative inline-block px-[0.5px] text-4xl leading-[1.15] font-black tracking-tight sm:px-[1px] sm:text-5xl md:text-6xl lg:text-[4.25rem] will-change-transform"
+                    data-char={char}
+                    data-lit={isLit ? "true" : "false"}
+                    className="domino-char inline-block px-[0.5px] text-4xl leading-[1.15] font-black tracking-tight sm:px-[1px] sm:text-5xl md:text-6xl lg:text-[4.25rem] will-change-transform"
                   >
-                    {/* Back 3D Extrusion Depth Layer */}
-                    <span
-                      style={{ transform: "translate3d(-2px, 3px, -6px)" }}
-                      className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
-                        isLit ? "text-[#B89768]/75" : "text-[#D4CEC2]"
-                      }`}
-                    >
-                      {char}
-                    </span>
-
-                    {/* Mid 3D Bronze Bevel Layer */}
-                    <span
-                      style={{ transform: "translate3d(-1px, 1.5px, -3px)" }}
-                      className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
-                        isLit ? "text-[#7A5C35]/75" : "text-[#A39B8B]"
-                      }`}
-                    >
-                      {char}
-                    </span>
-
-                    {/* Front Crisp Typographic Glyph */}
+                    {/* Front Crisp Typographic Glyph (3D bevels rendered via ::before/::after) */}
                     <span
                       style={{
                         transform: "translateZ(2px)",
@@ -287,7 +269,7 @@ export default function DominoHeading({
                           ? "drop-shadow(0 6px 14px rgba(184, 151, 104, 0.35))"
                           : "drop-shadow(0 3px 8px rgba(17, 24, 39, 0.12))",
                       }}
-                      className={`relative inline-block bg-gradient-to-b bg-clip-text text-transparent transition-all duration-200 ${
+                      className={`relative z-10 inline-block bg-gradient-to-b bg-clip-text text-transparent transition-all duration-200 ${
                         isLit
                           ? "from-[#B89768] via-[#8E6F45] to-[#111827]"
                           : "from-[#111827] via-[#1F2937] to-[#4B5563]"

@@ -82,20 +82,14 @@ function ShutterOrbitCard({
     return (1 - open) * ((index - (total - 1) / 2) * 22);
   });
 
-  // Compute dynamic zIndex via state listener? Even cleaner: CSS zIndex from depth or focus!
-  const [depthLayer, setDepthLayer] = useState(20);
-  useEffect(() => {
-    const updateLayer = () => {
-      const theta = baseAngle + orbitAngleMV.get();
-      const depthNorm = (Math.sin(theta) + 1) / 2;
-      setDepthLayer(Math.round(10 + depthNorm * 25));
-    };
-    updateLayer();
-    const unsub = orbitAngleMV.on("change", updateLayer);
-    return () => unsub();
-  }, [baseAngle, orbitAngleMV]);
+  // Drive zIndex natively with MotionValue so orbiting triggers zero React re-renders
+  const depthZIndex = useTransform(orbitAngleMV, (angle) => {
+    const theta = baseAngle + angle;
+    const depthNorm = (Math.sin(theta) + 1) / 2;
+    return Math.round(10 + depthNorm * 25);
+  });
 
-  const cardZIndex = isFocused ? 60 : isDimmed ? 10 : depthLayer;
+  const cardZIndex = isFocused ? 60 : isDimmed ? 10 : depthZIndex;
 
   const tiltX = isFocused ? pointerTilt.y * -9 : 0;
   const tiltY = isFocused ? pointerTilt.x * 11 : 0;
@@ -162,14 +156,14 @@ function ShutterOrbitCard({
             <span
               className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${
                 isCyan
-                  ? "border-[#D8C7AE] bg-[#FAF9F6]/90 text-[#7A5C35]"
-                  : "border-[#D4D8CE] bg-[#E6E8E2]/95 text-[#3B483B]"
+                  ? "border-[#D8C7AE] bg-[#FAF9F6] text-[#7A5C35]"
+                  : "border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B]"
               }`}
             >
               <FolderGit2 className="h-2.5 w-2.5" />
               {project.category}
             </span>
-            <span className="rounded-full border border-[#111827]/10 bg-[#FAF9F6]/90 px-2 py-0.5 text-[10px] font-semibold text-[#1F2937] backdrop-blur-md">
+            <span className="rounded-full border border-[#111827]/10 bg-[#FAF9F6] px-2 py-0.5 text-[10px] font-semibold text-[#1F2937] backdrop-blur-md">
               {project.date}
             </span>
           </div>
@@ -216,7 +210,10 @@ function ShutterOrbitCard({
 export default function SpinShutter({ projects = [] }) {
   const total = projects.length;
   const stageRef = useRef(null);
+  const mobileDeckRef = useRef(null);
   const isInView = useInView(stageRef, { once: true, amount: 0.25 });
+  const isStageVisible = useInView(stageRef, { amount: 0.05 });
+  const isMobileVisible = useInView(mobileDeckRef, { amount: 0.05 });
 
   const orbitAngleMV = useMotionValue(0);
   const openProgressMV = useMotionValue(0);
@@ -265,6 +262,7 @@ export default function SpinShutter({ projects = [] }) {
 
   const isOrbitPaused =
     !isInView ||
+    !isStageVisible ||
     !autoOrbit ||
     focusedIndex !== null ||
     hoveredIndex !== null ||
@@ -338,14 +336,14 @@ export default function SpinShutter({ projects = [] }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedProject]);
 
-  // Mobile touch-friendly auto-advance when idle
+  // Mobile touch-friendly auto-advance when idle and visible
   useEffect(() => {
-    if (!autoOrbit || selectedProject !== null || total <= 1) return;
+    if (!autoOrbit || !isMobileVisible || selectedProject !== null || total <= 1) return;
     const timer = setInterval(() => {
       setMobileIndex((prev) => (prev + 1) % total);
     }, 3600);
     return () => clearInterval(timer);
-  }, [autoOrbit, selectedProject, total]);
+  }, [autoOrbit, isMobileVisible, selectedProject, total]);
 
   const handleSelectProject = useCallback((project) => {
     setSelectedProject(project);
@@ -455,7 +453,7 @@ export default function SpinShutter({ projects = [] }) {
       </div>
 
       {/* Mobile: Touch-Friendly Spin Shutter Deck */}
-      <div className="md:hidden">
+      <div ref={mobileDeckRef} className="md:hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.85, rotate: -8 }}
           whileInView={{ opacity: 1, scale: 1, rotate: 0 }}

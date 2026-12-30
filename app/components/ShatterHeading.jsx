@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { motion, useInView } from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { useNearViewport } from "@/app/hooks/useNearViewport";
 
 /**
  * 10 interlocking polygonal shards forming a complete 0%-100% partition
@@ -119,6 +120,10 @@ export default function ShatterHeading({
   const timersRef = useRef([]);
 
   const isInView = useInView(containerRef, { once: true, amount: 0.35 });
+  const [shardMountRef, shouldMountShards] = useNearViewport({
+    rootMargin: "450px 0px",
+    once: true,
+  });
   const [cursorNorm, setCursorNorm] = useState(null);
   const [shatterState, setShatterState] = useState("idle"); // 'idle' | 'shattered'
 
@@ -177,7 +182,10 @@ export default function ShatterHeading({
 
       {/* Interactive Glass Shard Headline */}
       <div
-        ref={titleBoxRef}
+        ref={(el) => {
+          titleBoxRef.current = el;
+          shardMountRef.current = el;
+        }}
         role="button"
         tabIndex={0}
         aria-label={`${title} — click to shatter and reassemble glass shards`}
@@ -188,51 +196,55 @@ export default function ShatterHeading({
         className="group relative mx-auto inline-block w-full max-w-3xl cursor-pointer select-none px-3 py-4 outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#B89768]/60"
       >
         {/* Glowing Hairline Crack Network Underneath */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${
-            shatterState === "shattered"
-              ? "opacity-100"
-              : cursorNorm
-              ? "opacity-85"
-              : "opacity-0"
-          }`}
-        >
-          <defs>
-            <linearGradient id="crackGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#B89768" />
-              <stop offset="50%" stopColor="#7A5C35" />
-              <stop offset="100%" stopColor="#111827" />
-            </linearGradient>
-          </defs>
-          {CRACK_PATHS.map((d, idx) => (
-            <path
-              key={idx}
-              d={d}
-              fill="none"
-              stroke="url(#crackGlowGrad)"
-              strokeWidth="0.45"
-              vectorEffect="non-scaling-stroke"
-              style={{
-                filter: "drop-shadow(0 0 4px rgba(184,151,104,0.6))",
-              }}
-            />
-          ))}
-        </svg>
+        {shouldMountShards && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${
+              shatterState === "shattered"
+                ? "opacity-100"
+                : cursorNorm
+                ? "opacity-85"
+                : "opacity-0"
+            }`}
+          >
+            <defs>
+              <linearGradient id="crackGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#B89768" />
+                <stop offset="50%" stopColor="#7A5C35" />
+                <stop offset="100%" stopColor="#111827" />
+              </linearGradient>
+            </defs>
+            {CRACK_PATHS.map((d, idx) => (
+              <path
+                key={idx}
+                d={d}
+                fill="none"
+                stroke="url(#crackGlowGrad)"
+                strokeWidth="0.45"
+                vectorEffect="non-scaling-stroke"
+                style={{
+                  filter: "drop-shadow(0 0 4px rgba(184,151,104,0.6))",
+                }}
+              />
+            ))}
+          </svg>
+        )}
 
-        {/* Base Layout Sizing Layer (invisible, ensures responsive height) */}
+        {/* Base Layout Sizing Layer (visible before shard overlay mounts near viewport) */}
         <h2
           aria-hidden="true"
-          className="invisible text-3xl font-black tracking-[0.08em] uppercase sm:text-5xl md:text-6xl"
+          className={`${
+            shouldMountShards ? "invisible" : ""
+          } bg-gradient-to-r from-[#111827] via-[#1F2937] to-[#7A5C35] bg-clip-text text-3xl font-black tracking-[0.08em] text-transparent uppercase sm:text-5xl md:text-6xl`}
         >
           {title}
         </h2>
         <span className="sr-only">{title}</span>
 
-        {/* 10 Polygonal Glass Shards */}
-        {SHARDS.map((shard) => {
+        {/* 10 Polygonal Glass Shards (mounted lazily as section approaches viewport) */}
+        {shouldMountShards && SHARDS.map((shard) => {
           // Compute cursor crack repulsion
           let hoverX = 0;
           let hoverY = 0;

@@ -63,16 +63,39 @@ export default function ScatterHeading({
   }, []);
 
   useEffect(() => {
-    measureCharPositions();
-    window.addEventListener("resize", measureCharPositions);
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    let measured = false;
+    let observer = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !measured) {
+            measured = true;
+            measureCharPositions();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "300px 0px", threshold: 0.01 }
+      );
+      observer.observe(stage);
+    }
+
+    const onResize = () => {
+      if (measured) measureCharPositions();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("resize", measureCharPositions);
+      if (observer) observer.disconnect();
+      window.removeEventListener("resize", onResize);
       if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
     };
   }, [measureCharPositions, title]);
 
   const handlePointerMove = (e) => {
     if (e.pointerType === "touch" || !stageRef.current) return;
+    if (charCenters.length === 0) measureCharPositions();
     const rect = stageRef.current.getBoundingClientRect();
     setPointer({
       x: e.clientX - rect.left,
@@ -86,6 +109,7 @@ export default function ScatterHeading({
 
   const handleTapScatter = (e) => {
     if (!stageRef.current) return;
+    if (charCenters.length === 0) measureCharPositions();
     const rect = stageRef.current.getBoundingClientRect();
     setTapBurstCenter({
       x: e.clientX - rect.left,

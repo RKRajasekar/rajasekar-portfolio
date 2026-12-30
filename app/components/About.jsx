@@ -12,7 +12,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-[#111827]/8 py-24 sm:py-28"
+      className="cv-auto relative border-t border-[#111827]/8 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <DominoHeading
@@ -40,7 +40,6 @@ export default function About() {
                       fill
                       sizes="(max-width: 640px) 192px, 224px"
                       className="object-cover"
-                      priority
                     />
                   </div>
                 </div>
