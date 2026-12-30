@@ -31,14 +31,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#040714]/90 py-10 backdrop-blur-lg">
+    <footer className="relative border-t border-[#111827]/10 bg-[#F4F2EC]/90 py-10 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
         {/* Brand & Copyright */}
         <div className="text-center md:text-left">
-          <p className="text-lg font-extrabold tracking-tight text-slate-50">
+          <p className="text-lg font-extrabold tracking-tight text-[#111827]">
             {personalInfo.name}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#6B7280]">
             &copy; {currentYear} {personalInfo.name}. Built with Next.js, Three.js &amp; Tailwind CSS.
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function Footer() {
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-xs font-medium text-slate-400 transition hover:text-[#00f5d4] sm:text-sm"
+              className="text-xs font-medium text-[#4B5563] transition hover:text-[#111827] sm:text-sm"
             >
               {link.label}
             </a>
@@ -64,7 +64,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition hover:border-cyan-400/40 hover:text-[#00f5d4]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -73,14 +73,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition hover:border-cyan-400/40 hover:text-[#00f5d4]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
           >
             <LinkedInIcon className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
             aria-label="Email"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition hover:border-cyan-400/40 hover:text-[#00f5d4]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
           >
             <Mail className="h-4 w-4" />
           </a>
@@ -89,7 +89,7 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-2 text-xs font-semibold text-[#00f5d4] transition hover:-translate-y-0.5 hover:bg-cyan-400/20"
+            className="ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111827] px-3.5 py-2 text-xs font-semibold text-[#FAF9F6] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1F2937]"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             Top

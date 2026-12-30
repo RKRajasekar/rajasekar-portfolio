@@ -34,22 +34,22 @@ function InteractiveGlobe({ simplified = false }) {
 
   return (
     <group ref={globeRef}>
-      {/* Wireframe Geodesic Mesh */}
+      {/* Wireframe Geodesic Mesh in Warm Bronze / Slate */}
       <mesh>
         <icosahedronGeometry args={[1.42, simplified ? 2 : 3]} />
         <meshBasicMaterial
-          color="#00f5d4"
+          color="#7A5C35"
           wireframe
           transparent
           opacity={0.28}
         />
       </mesh>
 
-      {/* Glowing Connection Nodes */}
+      {/* Subtle Metallic Nodes */}
       {nodePositions.map((pos, idx) => (
         <mesh key={idx} position={pos}>
           <sphereGeometry args={[0.045, 12, 12]} />
-          <meshBasicMaterial color={idx % 2 === 0 ? "#00f5d4" : "#38bdf8"} />
+          <meshBasicMaterial color={idx % 2 === 0 ? "#B89768" : "#111827"} />
         </mesh>
       ))}
     </group>
@@ -62,8 +62,8 @@ function CenterProfileImage() {
       aria-hidden="true"
       className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
     >
-      <div className="relative h-[112px] w-[112px] rounded-full bg-gradient-to-tr from-[#00f5d4] via-sky-400 to-[#8b5cf6] p-[2.5px] shadow-[0_0_28px_rgba(0,245,212,0.35)] sm:h-[122px] sm:w-[122px]">
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-[#050816]">
+      <div className="relative h-[112px] w-[112px] rounded-full bg-gradient-to-tr from-[#B89768] via-[#E5D3B3] to-[#7A5C35] p-[2.5px] shadow-[0_12px_30px_rgba(122,92,53,0.22)] sm:h-[122px] sm:w-[122px]">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[#FAF9F6]">
           <Image
             src="/images/profile.png"
             alt="Rajasekar RK"
@@ -82,9 +82,9 @@ function GlobeFallback() {
   return (
     <div className="relative flex h-full w-full items-center justify-center">
       <div className="relative flex h-44 w-44 items-center justify-center">
-        <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-tr from-[#00f5d4]/20 to-[#8b5cf6]/20 blur-xl" />
-        <div className="relative flex h-40 w-40 items-center justify-center rounded-full border border-cyan-400/35 bg-[#0b1124]/90 shadow-[0_0_40px_rgba(0,245,212,0.2)]">
-          <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-[#00f5d4]/80">
+        <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-tr from-[#E6D5B8]/40 to-[#E6E8E2]/40 blur-xl" />
+        <div className="relative flex h-40 w-40 items-center justify-center rounded-full border border-[#B89768]/45 bg-white/80 shadow-[0_12px_36px_rgba(17,24,39,0.08)]">
+          <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-[#B89768]">
             <Image
               src="/images/profile.png"
               alt="Rajasekar RK"
@@ -93,8 +93,8 @@ function GlobeFallback() {
               className="object-cover"
             />
           </div>
-          <span className="absolute h-2.5 w-2.5 translate-x-16 -translate-y-8 rounded-full bg-[#00f5d4] shadow-[0_0_10px_#00f5d4]" />
-          <span className="absolute h-2 w-2 -translate-x-16 translate-y-8 rounded-full bg-purple-400 shadow-[0_0_10px_#a855f7]" />
+          <span className="absolute h-2.5 w-2.5 translate-x-16 -translate-y-8 rounded-full bg-[#B89768]" />
+          <span className="absolute h-2 w-2 -translate-x-16 translate-y-8 rounded-full bg-[#111827]" />
         </div>
       </div>
     </div>
@@ -126,9 +126,9 @@ export default function GlobeCanvas() {
               powerPreference: "high-performance",
             }}
           >
-            <ambientLight intensity={0.75} />
-            <pointLight position={[4, 4, 4]} intensity={1.6} color="#00f5d4" />
-            <pointLight position={[-4, -3, -4]} intensity={1.2} color="#8b5cf6" />
+            <ambientLight intensity={0.85} />
+            <pointLight position={[4, 4, 4]} intensity={1.4} color="#faf9f6" />
+            <pointLight position={[-4, -3, -4]} intensity={1.1} color="#d4a862" />
 
             <Suspense fallback={null}>
               <InteractiveGlobe simplified={isMobile} />

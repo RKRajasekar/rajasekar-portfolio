@@ -108,9 +108,9 @@ export default function ScatterHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5 }}
-          className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#00f5d4]"
+          className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#3B483B]"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00f5d4] shadow-[0_0_8px_#00f5d4]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3B483B]" />
           {eyebrow}
         </motion.span>
       )}
@@ -122,7 +122,7 @@ export default function ScatterHeading({
         onPointerLeave={handlePointerLeave}
         onClick={handleTapScatter}
         style={{ perspective: "900px" }}
-        className="mx-auto cursor-pointer px-2 py-2 text-4xl font-extrabold tracking-tight text-slate-50 select-none sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+        className="mx-auto cursor-pointer px-2 py-2 text-4xl font-extrabold tracking-tight text-[#111827] select-none sm:text-5xl md:text-6xl lg:text-[4.25rem]"
       >
         <span className="sr-only">{title}</span>
 
@@ -200,16 +200,16 @@ export default function ScatterHeading({
                       transformStyle: "preserve-3d",
                       textShadow: scattered
                         ? item.idx % 2 === 0
-                          ? "0 0 18px rgba(0, 245, 212, 0.75)"
-                          : "0 0 18px rgba(168, 85, 247, 0.75)"
+                          ? "0 6px 18px rgba(184, 151, 104, 0.55)"
+                          : "0 6px 18px rgba(59, 72, 59, 0.35)"
                         : "none",
                     }}
                     className={`inline-block will-change-transform transition-colors duration-200 ${
                       scattered
                         ? item.idx % 2 === 0
-                          ? "text-[#00f5d4]"
-                          : "text-purple-300"
-                        : "text-slate-50"
+                          ? "text-[#7A5C35]"
+                          : "text-[#3B483B]"
+                        : "text-[#111827]"
                     }`}
                   >
                     {item.char}
@@ -222,15 +222,15 @@ export default function ScatterHeading({
       </h2>
 
       {/* Micro Interactive Hint */}
-      <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-slate-500">
-        <Sparkles className="h-3 w-3 text-[#00f5d4]" />
+      <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-[#6B7280]">
+        <Sparkles className="h-3 w-3 text-[#7A5C35]" />
         <span>Hover or tap letters to scatter in 3D</span>
       </div>
 
-      <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] shadow-[0_0_14px_rgba(0,245,212,0.45)]" />
+      <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#B89768] to-[#7A5C35]" />
 
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
           {subtitle}
         </p>
       )}

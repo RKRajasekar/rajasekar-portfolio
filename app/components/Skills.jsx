@@ -25,7 +25,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative border-t border-white/5 py-24 sm:py-28"
+      className="relative border-t border-[#111827]/8 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <StippleHeading
@@ -48,15 +48,15 @@ export default function Skills() {
                 onClick={() => setSelectedTab(tab.id)}
                 className={`relative cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${
                   active
-                    ? "text-[#050816]"
-                    : "border border-white/10 bg-white/[0.03] text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                    ? "text-[#FAF9F6]"
+                    : "border border-[#E5E7EB] bg-white/75 text-[#374151] hover:border-[#B89768] hover:text-[#111827]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="skills-tab-pill"
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#00f5d4] to-sky-400 shadow-[0_0_20px_rgba(0,245,212,0.4)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-[#111827] shadow-[0_6px_18px_rgba(17,24,39,0.16)]"
                   />
                 )}
                 {tab.label}
@@ -73,7 +73,7 @@ export default function Skills() {
           <AnimatePresence mode="popLayout">
             {visibleCategories.map((category, idx) => {
               const Icon = categoryIcons[category.id] || Layers;
-              const isCyan = category.accent === "cyan";
+              const isGold = category.accent === "cyan";
 
               return (
                 <motion.div
@@ -92,18 +92,18 @@ export default function Skills() {
                       <div className="flex items-center gap-3.5">
                         <div
                           className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${
-                            isCyan
-                              ? "border-cyan-400/30 bg-cyan-400/10 text-[#00f5d4]"
-                              : "border-purple-400/30 bg-purple-500/15 text-purple-300"
+                            isGold
+                              ? "border-[#D8C7AE] bg-[#F5EFE3] text-[#7A5C35]"
+                              : "border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B]"
                           }`}
                         >
                           <Icon className="h-6 w-6" />
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold text-slate-50">
+                          <h3 className="text-xl font-bold text-[#111827]">
                             {category.label}
                           </h3>
-                          <p className="text-xs text-slate-400 sm:text-sm">
+                          <p className="text-xs text-[#4B5563] sm:text-sm">
                             {category.description}
                           </p>
                         </div>
@@ -117,17 +117,17 @@ export default function Skills() {
                           key={skill.name}
                           whileHover={{ y: -3, scale: 1.015 }}
                           transition={{ type: "spring", stiffness: 350, damping: 22 }}
-                          className="group rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 transition-colors hover:border-cyan-400/35 hover:bg-white/[0.06]"
+                          className="group rounded-2xl border border-[#111827]/8 bg-[#FAF9F6]/85 p-3.5 transition-colors hover:border-[#B89768]/60 hover:bg-white"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-semibold text-slate-100 group-hover:text-[#00f5d4]">
+                            <span className="text-sm font-semibold text-[#111827] group-hover:text-[#7A5C35]">
                               {skill.name}
                             </span>
-                            <span className="rounded-md border border-white/10 bg-[#050816]/70 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                            <span className="rounded-md border border-[#E5E7EB] bg-white px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#6B7280]">
                               {skill.tag}
                             </span>
                           </div>
-                          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E7EB]">
                             <motion.div
                               initial={{ width: 0 }}
                               whileInView={{ width: skill.level }}
@@ -138,9 +138,9 @@ export default function Skills() {
                                 ease: [0.16, 1, 0.3, 1],
                               }}
                               className={`h-full rounded-full ${
-                                isCyan
-                                  ? "bg-gradient-to-r from-[#00f5d4] to-sky-400"
-                                  : "bg-gradient-to-r from-[#8b5cf6] to-[#00f5d4]"
+                                isGold
+                                  ? "bg-gradient-to-r from-[#B89768] to-[#7A5C35]"
+                                  : "bg-gradient-to-r from-[#3B483B] to-[#111827]"
                               }`}
                             />
                           </div>

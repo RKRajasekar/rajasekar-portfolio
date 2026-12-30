@@ -125,9 +125,9 @@ function RingMilestoneCard({
         className={`glass-card relative overflow-hidden rounded-3xl border p-5 transition-all duration-300 sm:p-6 ${
           isFront || isHovered
             ? isExperience
-              ? "border-[#00f5d4]/75 shadow-[0_20px_55px_rgba(0,245,212,0.22)]"
-              : "border-purple-400/75 shadow-[0_20px_55px_rgba(139,92,246,0.25)]"
-            : "border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.65)] hover:border-cyan-400/45"
+              ? "border-[#B89768] shadow-[0_20px_50px_rgba(122,92,53,0.14)]"
+              : "border-[#3B483B]/70 shadow-[0_20px_50px_rgba(59,72,59,0.14)]"
+            : "border-[#111827]/10 shadow-[0_14px_36px_rgba(17,24,39,0.06)] hover:border-[#B89768]/60"
         }`}
       >
         {/* Top Glowing Accent Strip */}
@@ -135,8 +135,8 @@ function RingMilestoneCard({
           aria-hidden="true"
           className={`absolute inset-x-0 top-0 h-[2px] ${
             isExperience
-              ? "bg-gradient-to-r from-transparent via-[#00f5d4] to-transparent"
-              : "bg-gradient-to-r from-transparent via-[#8b5cf6] to-transparent"
+              ? "bg-gradient-to-r from-transparent via-[#B89768] to-transparent"
+              : "bg-gradient-to-r from-transparent via-[#3B483B] to-transparent"
           } ${isFront || isHovered ? "opacity-100" : "opacity-35"}`}
         />
 
@@ -146,8 +146,8 @@ function RingMilestoneCard({
             <div
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${
                 isExperience
-                  ? "border-cyan-400/35 bg-cyan-400/10 text-[#00f5d4]"
-                  : "border-purple-400/35 bg-purple-500/15 text-purple-300"
+                  ? "border-[#D8C7AE] bg-[#F5EFE3] text-[#7A5C35]"
+                  : "border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B]"
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -155,34 +155,34 @@ function RingMilestoneCard({
             <span
               className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:text-[11px] ${
                 isExperience
-                  ? "border-cyan-400/30 bg-cyan-400/10 text-[#00f5d4]"
-                  : "border-purple-400/30 bg-purple-500/15 text-purple-300"
+                  ? "border-[#D8C7AE] bg-[#F5EFE3] text-[#7A5C35]"
+                  : "border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B]"
               }`}
             >
               {isExperience ? "Work Experience" : "Education"}
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-300">
-            <Calendar className="h-3.5 w-3.5 text-[#00f5d4]" />
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563]">
+            <Calendar className="h-3.5 w-3.5 text-[#7A5C35]" />
             {item.period}
           </span>
         </div>
 
         {/* Title, Organization & Location */}
-        <h3 className="text-base font-bold text-slate-50 sm:text-xl">
+        <h3 className="text-base font-bold text-[#111827] sm:text-xl">
           {item.title}
         </h3>
-        <p className="mt-1 text-xs font-semibold text-sky-300 sm:text-sm">
+        <p className="mt-1 text-xs font-semibold text-[#7A5C35] sm:text-sm">
           {item.organization}
         </p>
-        <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-400">
+        <p className="mt-1 inline-flex items-center gap-1 text-xs text-[#6B7280]">
           <MapPin className="h-3.5 w-3.5" />
           {item.location}
         </p>
 
         {/* Description */}
-        <p className="mt-3 text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <p className="mt-3 text-xs leading-relaxed text-[#374151] sm:text-sm">
           {item.description}
         </p>
 
@@ -191,7 +191,7 @@ function RingMilestoneCard({
           {item.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-medium text-slate-200 sm:text-[11px]"
+              className="rounded-md border border-[#E5E7EB] bg-white/90 px-2.5 py-1 text-[10px] font-medium text-[#374151] sm:text-[11px]"
             >
               {tag}
             </span>
@@ -356,9 +356,9 @@ export default function Timeline3DRing({ items = [] }) {
     <div className="mx-auto max-w-6xl">
       {/* Top 3D Ring Controls & Status Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#4B5563]">
           <Orbit
-            className={`h-4 w-4 text-[#00f5d4] ${
+            className={`h-4 w-4 text-[#7A5C35] ${
               isPaused ? "" : "animate-spin"
             }`}
             style={{ animationDuration: "8s" }}
@@ -372,8 +372,8 @@ export default function Timeline3DRing({ items = [] }) {
             onClick={() => setAutoRotate((prev) => !prev)}
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] tracking-wider transition ${
               isPaused
-                ? "border-purple-400/35 bg-purple-500/15 text-purple-200 hover:border-purple-400/60"
-                : "border-cyan-400/35 bg-cyan-400/15 text-[#00f5d4] hover:border-cyan-400/60"
+                ? "border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B] hover:border-[#B89768]"
+                : "border-[#D8C7AE] bg-[#F5EFE3] text-[#7A5C35] hover:border-[#7A5C35]"
             }`}
           >
             {isPaused ? (
@@ -390,7 +390,7 @@ export default function Timeline3DRing({ items = [] }) {
           </button>
         </div>
 
-        <p className="hidden text-xs text-slate-400 md:block">
+        <p className="hidden text-xs text-[#6B7280] md:block">
           Hover a card to pause &bull; Drag or click any card to rotate front
         </p>
       </div>
@@ -406,7 +406,7 @@ export default function Timeline3DRing({ items = [] }) {
         style={{ perspective: "1400px" }}
         className="relative mx-auto flex min-h-[450px] w-full touch-pan-y items-center justify-center overflow-x-clip py-6 cursor-grab active:cursor-grabbing sm:min-h-[470px]"
       >
-        {/* Glowing Neon Circular Base Ring / Halo */}
+        {/* Glowing Champagne Circular Base Ring / Halo */}
         <div
           aria-hidden="true"
           style={{
@@ -421,7 +421,7 @@ export default function Timeline3DRing({ items = [] }) {
               height: radii.rx * 2.15,
               transform: "rotateX(77deg)",
             }}
-            className="rounded-full border border-[#00f5d4]/30 bg-gradient-to-tr from-[#00f5d4]/5 via-transparent to-[#8b5cf6]/10 shadow-[0_0_70px_rgba(0,245,212,0.16),inset_0_0_50px_rgba(139,92,246,0.12)]"
+            className="rounded-full border border-[#B89768]/45 bg-gradient-to-tr from-[#E8DEC8]/25 via-transparent to-[#E6E8E2]/30 shadow-[0_0_50px_rgba(184,151,104,0.18)]"
           />
           <div
             style={{
@@ -429,7 +429,7 @@ export default function Timeline3DRing({ items = [] }) {
               height: radii.rx * 1.65,
               transform: "rotateX(77deg)",
             }}
-            className="absolute rounded-full border border-dashed border-purple-400/25"
+            className="absolute rounded-full border border-dashed border-[#7A5C35]/25"
           />
         </div>
 
@@ -463,7 +463,7 @@ export default function Timeline3DRing({ items = [] }) {
           type="button"
           onClick={handlePrev}
           aria-label="Rotate ring to previous milestone"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-slate-900/70 text-slate-200 backdrop-blur-md transition hover:-translate-x-0.5 hover:border-cyan-400/50 hover:text-[#00f5d4]"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/85 text-[#374151] backdrop-blur-md transition hover:-translate-x-0.5 hover:border-[#B89768] hover:text-[#111827]"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -479,8 +479,8 @@ export default function Timeline3DRing({ items = [] }) {
                 aria-label={`Rotate to ${item.title}`}
                 className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
                   active
-                    ? "w-8 bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] shadow-[0_0_12px_rgba(0,245,212,0.5)]"
-                    : "w-2.5 bg-white/20 hover:bg-white/40"
+                    ? "w-8 bg-gradient-to-r from-[#B89768] to-[#7A5C35]"
+                    : "w-2.5 bg-[#D1D5DB] hover:bg-[#9CA3AF]"
                 }`}
               />
             );
@@ -491,7 +491,7 @@ export default function Timeline3DRing({ items = [] }) {
           type="button"
           onClick={handleNext}
           aria-label="Rotate ring to next milestone"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-slate-900/70 text-slate-200 backdrop-blur-md transition hover:translate-x-0.5 hover:border-cyan-400/50 hover:text-[#00f5d4]"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/85 text-[#374151] backdrop-blur-md transition hover:translate-x-0.5 hover:border-[#B89768] hover:text-[#111827]"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

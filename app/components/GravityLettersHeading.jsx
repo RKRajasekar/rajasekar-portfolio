@@ -149,16 +149,16 @@ export default function GravityLettersHeading({
             const topAlpha = imageData[(topY * width + x) * 4 + 3];
             const botAlpha = imageData[(botY * width + x) * 4 + 3];
 
-            let color = "#38bdf8"; // mid electric sky/cyan
-            let shadowColor = "rgba(15, 23, 42, 0.85)";
+            let color = "#1F2937"; // mid dark slate
+            let shadowColor = "rgba(184, 151, 104, 0.25)";
             if (topAlpha < 95) {
-              color = seededNoise(seedCounter) > 0.45 ? "#e2e8f0" : "#00f5d4";
-              shadowColor = "rgba(0, 245, 212, 0.35)";
+              color = seededNoise(seedCounter) > 0.45 ? "#B89768" : "#111827";
+              shadowColor = "rgba(184, 151, 104, 0.32)";
             } else if (botAlpha < 95) {
-              color = "#8b5cf6";
-              shadowColor = "rgba(49, 46, 129, 0.9)";
+              color = "#7A5C35";
+              shadowColor = "rgba(17, 24, 39, 0.16)";
             } else if ((y / lineHeight) % 1 < 0.45) {
-              color = "#00f5d4";
+              color = "#111827";
             }
 
             const n1 = seededNoise(seedCounter + 11);
@@ -313,23 +313,23 @@ export default function GravityLettersHeading({
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.shadowColor = "#00f5d4";
-        ctx.shadowBlur = 16;
+        ctx.shadowColor = "#B89768";
+        ctx.shadowBlur = 14;
 
         for (let i = 1; i < trail.length; i++) {
           const p0 = trail[i - 1];
           const p1 = trail[i];
           const alpha = Math.max(0, Math.min(1, p1.life));
 
-          ctx.strokeStyle = `rgba(0, 245, 212, ${alpha * 0.9})`;
+          ctx.strokeStyle = `rgba(184, 151, 104, ${alpha * 0.9})`;
           ctx.lineWidth = Math.max(1.2, alpha * 4.5);
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
           ctx.stroke();
 
-          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.95})`;
-          ctx.lineWidth = Math.max(0.6, alpha * 1.6);
+          ctx.strokeStyle = `rgba(17, 24, 39, ${alpha * 0.85})`;
+          ctx.lineWidth = Math.max(0.6, alpha * 1.5);
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
@@ -448,9 +448,9 @@ export default function GravityLettersHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5 }}
-          className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#00f5d4]"
+          className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#3B483B]"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00f5d4] shadow-[0_0_8px_#00f5d4]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3B483B]" />
           {eyebrow}
         </motion.span>
       )}
@@ -482,15 +482,15 @@ export default function GravityLettersHeading({
       </div>
 
       {/* Subtle Interactive Hint */}
-      <div className="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-slate-500">
-        <Sparkles className="h-3 w-3 text-[#00f5d4]" />
+      <div className="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-[#6B7280]">
+        <Sparkles className="h-3 w-3 text-[#7A5C35]" />
         <span>Drag or tap to slice sand letters &bull; Reverse hourglass rebuilds</span>
       </div>
 
-      <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] shadow-[0_0_14px_rgba(0,245,212,0.45)]" />
+      <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#B89768] to-[#7A5C35]" />
 
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
           {subtitle}
         </p>
       )}

@@ -146,9 +146,9 @@ export default function DominoHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5 }}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#00f5d4]"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#3B483B]"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00f5d4] shadow-[0_0_8px_#00f5d4]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3B483B]" />
           {eyebrow}
         </motion.span>
       )}
@@ -159,7 +159,7 @@ export default function DominoHeading({
         onClick={() => triggerDominoWave(0)}
         onKeyDown={handleKeyDown}
         tabIndex={0}
-        className="mx-auto cursor-pointer px-2 py-3 select-none outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#00f5d4]/60"
+        className="mx-auto cursor-pointer px-2 py-3 select-none outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#B89768]/60"
       >
         <span className="sr-only">{title}</span>
 
@@ -263,17 +263,17 @@ export default function DominoHeading({
                     <span
                       style={{ transform: "translate3d(-2px, 3px, -6px)" }}
                       className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
-                        isLit ? "text-[#8b5cf6]/80" : "text-purple-900/65"
+                        isLit ? "text-[#B89768]/75" : "text-[#D4CEC2]"
                       }`}
                     >
                       {char}
                     </span>
 
-                    {/* Mid 3D Cyan Bevel Layer */}
+                    {/* Mid 3D Bronze Bevel Layer */}
                     <span
                       style={{ transform: "translate3d(-1px, 1.5px, -3px)" }}
                       className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
-                        isLit ? "text-[#00f5d4]/80" : "text-cyan-700/65"
+                        isLit ? "text-[#7A5C35]/75" : "text-[#A39B8B]"
                       }`}
                     >
                       {char}
@@ -284,13 +284,13 @@ export default function DominoHeading({
                       style={{
                         transform: "translateZ(2px)",
                         filter: isLit
-                          ? "drop-shadow(0 0 14px rgba(0, 245, 212, 0.55))"
-                          : "drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45))",
+                          ? "drop-shadow(0 6px 14px rgba(184, 151, 104, 0.35))"
+                          : "drop-shadow(0 3px 8px rgba(17, 24, 39, 0.12))",
                       }}
                       className={`relative inline-block bg-gradient-to-b bg-clip-text text-transparent transition-all duration-200 ${
                         isLit
-                          ? "from-[#00f5d4] via-sky-200 to-purple-300"
-                          : "from-slate-50 via-slate-100 to-cyan-200"
+                          ? "from-[#B89768] via-[#8E6F45] to-[#111827]"
+                          : "from-[#111827] via-[#1F2937] to-[#4B5563]"
                       }`}
                     >
                       {char}
@@ -304,19 +304,19 @@ export default function DominoHeading({
       </h2>
 
       {/* Micro Interactive Hint */}
-      <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-slate-500">
+      <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-[#6B7280]">
         <Sparkles
           className={`h-3 w-3 ${
-            isWaving ? "animate-pulse text-[#8b5cf6]" : "text-[#00f5d4]"
+            isWaving ? "animate-pulse text-[#B89768]" : "text-[#7A5C35]"
           }`}
         />
         <span>Sweep or click any letter to topple &amp; rebuild dominoes</span>
       </div>
 
-      <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] shadow-[0_0_14px_rgba(0,245,212,0.45)]" />
+      <div className="mx-auto mt-3.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#B89768] to-[#7A5C35]" />
 
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
           {subtitle}
         </p>
       )}

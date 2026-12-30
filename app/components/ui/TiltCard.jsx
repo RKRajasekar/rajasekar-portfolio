@@ -61,7 +61,7 @@ export default function TiltCard({
             transition={{ duration: 0.2 }}
             style={{
               background:
-                "radial-gradient(circle at center, rgba(0,245,212,0.28) 0%, rgba(139,92,246,0.12) 40%, transparent 72%)",
+                "radial-gradient(circle at center, rgba(184,151,104,0.22) 0%, rgba(255,255,255,0.35) 42%, transparent 72%)",
               left: glareX,
               top: glareY,
               transform: "translate(-50%, -50%)",

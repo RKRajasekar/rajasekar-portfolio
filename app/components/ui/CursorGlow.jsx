@@ -51,7 +51,7 @@ export default function CursorGlow() {
           translateX: "-50%",
           translateY: "-50%",
           background:
-            "radial-gradient(circle, rgba(0,245,212,0.11) 0%, rgba(139,92,246,0.06) 40%, rgba(5,8,22,0) 70%)",
+            "radial-gradient(circle, rgba(184,151,104,0.14) 0%, rgba(214,209,198,0.08) 42%, rgba(250,249,246,0) 70%)",
         }}
         className="h-[420px] w-[420px] rounded-full blur-xl will-change-transform"
       />

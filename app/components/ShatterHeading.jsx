@@ -169,9 +169,9 @@ export default function ShatterHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.5 }}
-        className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#00f5d4]"
+        className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D4D8CE] bg-[#E6E8E2] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#3B483B]"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#00f5d4] shadow-[0_0_8px_#00f5d4]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#3B483B]" />
         {eyebrow}
       </motion.div>
 
@@ -185,7 +185,7 @@ export default function ShatterHeading({
         onPointerLeave={handlePointerLeave}
         onClick={triggerShatter}
         onKeyDown={handleKeyDown}
-        className="group relative mx-auto inline-block w-full max-w-3xl cursor-pointer select-none px-3 py-4 outline-none focus-visible:ring-2 focus-visible:ring-[#00f5d4]/60 focus-visible:rounded-2xl"
+        className="group relative mx-auto inline-block w-full max-w-3xl cursor-pointer select-none px-3 py-4 outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#B89768]/60"
       >
         {/* Glowing Hairline Crack Network Underneath */}
         <svg
@@ -202,9 +202,9 @@ export default function ShatterHeading({
         >
           <defs>
             <linearGradient id="crackGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00f5d4" />
-              <stop offset="50%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#a855f7" />
+              <stop offset="0%" stopColor="#B89768" />
+              <stop offset="50%" stopColor="#7A5C35" />
+              <stop offset="100%" stopColor="#111827" />
             </linearGradient>
           </defs>
           {CRACK_PATHS.map((d, idx) => (
@@ -216,7 +216,7 @@ export default function ShatterHeading({
               strokeWidth="0.45"
               vectorEffect="non-scaling-stroke"
               style={{
-                filter: "drop-shadow(0 0 5px rgba(0,245,212,0.8))",
+                filter: "drop-shadow(0 0 4px rgba(184,151,104,0.6))",
               }}
             />
           ))}
@@ -313,30 +313,30 @@ export default function ShatterHeading({
               <div
                 className={`absolute inset-0 transition-opacity duration-200 ${
                   nearCursor || shatterState === "shattered"
-                    ? "bg-gradient-to-br from-cyan-400/15 via-white/[0.06] to-purple-500/15 opacity-100"
-                    : "bg-gradient-to-br from-white/[0.04] via-transparent to-cyan-400/[0.04] opacity-70"
+                    ? "bg-gradient-to-br from-[#E8DFCE]/45 via-white/40 to-[#D6D3CD]/35 opacity-100"
+                    : "bg-gradient-to-br from-white/20 via-transparent to-[#E8DFCE]/20 opacity-65"
                 }`}
               />
 
               {/* Headline Text Layer Inside This Shard */}
-              <span className="relative z-10 bg-gradient-to-r from-slate-50 via-[#00f5d4] to-purple-300 bg-clip-text text-3xl font-black tracking-[0.08em] text-transparent uppercase drop-shadow-[0_4px_18px_rgba(0,245,212,0.22)] sm:text-5xl md:text-6xl">
+              <span className="relative z-10 bg-gradient-to-r from-[#111827] via-[#1F2937] to-[#7A5C35] bg-clip-text text-3xl font-black tracking-[0.08em] text-transparent uppercase drop-shadow-[0_4px_14px_rgba(17,24,39,0.08)] sm:text-5xl md:text-6xl">
                 {title}
               </span>
 
-              {/* Neon Glass Edge Glint */}
+              {/* Champagne / Charcoal Glass Edge Glint */}
               <svg
                 viewBox="0 0 100 100"
                 preserveAspectRatio="none"
                 className={`absolute inset-0 z-20 h-full w-full transition-opacity duration-200 ${
                   nearCursor || shatterState === "shattered"
                     ? "opacity-90"
-                    : "opacity-35"
+                    : "opacity-30"
                 }`}
               >
                 <polygon
                   points={shard.svgPoints}
                   fill="none"
-                  stroke={shard.id % 2 === 0 ? "rgba(0,245,212,0.55)" : "rgba(168,85,247,0.5)"}
+                  stroke={shard.id % 2 === 0 ? "rgba(184,151,104,0.55)" : "rgba(17,24,39,0.22)"}
                   strokeWidth="0.6"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -347,15 +347,15 @@ export default function ShatterHeading({
       </div>
 
       {/* Subtle Interactive Hint + Divider + Subtitle */}
-      <div className="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-slate-500">
-        <Sparkles className="h-3 w-3 text-[#00f5d4]" />
+      <div className="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wider text-[#6B7280]">
+        <Sparkles className="h-3 w-3 text-[#7A5C35]" />
         <span>Hover to crack &bull; Click to shatter</span>
       </div>
 
-      <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-[#00f5d4] to-[#8b5cf6] shadow-[0_0_14px_rgba(0,245,212,0.45)]" />
+      <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-[#B89768] to-[#7A5C35]" />
 
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
           {subtitle}
         </p>
       )}

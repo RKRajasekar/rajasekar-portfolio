@@ -137,16 +137,16 @@ function ShutterOrbitCard({
           mass: 0.8,
         }}
         style={{ transformStyle: "preserve-3d" }}
-        className={`group relative w-[240px] overflow-hidden rounded-2xl border bg-[#070d1f]/90 backdrop-blur-xl transition-shadow duration-300 sm:w-[275px] lg:w-[300px] ${
+        className={`group relative w-[240px] overflow-hidden rounded-2xl border bg-[#FAF9F6]/92 backdrop-blur-xl transition-shadow duration-300 sm:w-[275px] lg:w-[300px] ${
           isFocused
             ? isCyan
-              ? "border-[#00f5d4]/80 shadow-[0_24px_60px_rgba(0,245,212,0.28)]"
-              : "border-purple-400/80 shadow-[0_24px_60px_rgba(139,92,246,0.3)]"
-            : "border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.65)] hover:border-cyan-400/45"
+              ? "border-[#B89768] shadow-[0_24px_60px_rgba(122,92,53,0.22)]"
+              : "border-[#3B483B] shadow-[0_24px_60px_rgba(59,72,59,0.22)]"
+            : "border-[#111827]/12 shadow-[0_18px_45px_rgba(17,24,39,0.08)] hover:border-[#B89768]/60"
         }`}
       >
         {/* Preview Image */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#050816]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#111827]/10 bg-[#F3F1EB]">
           <Image
             src={project.image}
             alt={project.title}
@@ -155,28 +155,28 @@ function ShutterOrbitCard({
             className="object-cover transition-transform duration-700 group-hover:scale-105"
             draggable={false}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050816]/90 via-[#050816]/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/45 via-transparent to-transparent" />
 
           {/* Top Pills */}
           <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
             <span
               className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md ${
                 isCyan
-                  ? "border-cyan-400/35 bg-[#050816]/80 text-[#00f5d4]"
-                  : "border-purple-400/35 bg-[#050816]/80 text-purple-300"
+                  ? "border-[#D8C7AE] bg-[#FAF9F6]/90 text-[#7A5C35]"
+                  : "border-[#D4D8CE] bg-[#E6E8E2]/95 text-[#3B483B]"
               }`}
             >
               <FolderGit2 className="h-2.5 w-2.5" />
               {project.category}
             </span>
-            <span className="rounded-full border border-white/15 bg-[#050816]/80 px-2 py-0.5 text-[10px] font-semibold text-slate-300 backdrop-blur-md">
+            <span className="rounded-full border border-[#111827]/10 bg-[#FAF9F6]/90 px-2 py-0.5 text-[10px] font-semibold text-[#1F2937] backdrop-blur-md">
               {project.date}
             </span>
           </div>
 
           {/* Focus Action Cue */}
           <div
-            className={`absolute right-2.5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-[#050816]/80 text-[#00f5d4] backdrop-blur-md transition-opacity duration-200 ${
+            className={`absolute right-2.5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/40 bg-[#111827]/85 text-[#FAF9F6] backdrop-blur-md transition-opacity duration-200 ${
               isFocused ? "opacity-100" : "opacity-0 group-hover:opacity-100"
             }`}
           >
@@ -186,23 +186,23 @@ function ShutterOrbitCard({
 
         {/* Card Content */}
         <div className="p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#7A5C35]">
             {project.role}
           </p>
-          <h3 className="mt-1 line-clamp-2 text-sm font-extrabold leading-snug text-slate-50 sm:text-base">
+          <h3 className="mt-1 line-clamp-2 text-sm font-extrabold leading-snug text-[#111827] sm:text-base">
             {project.title}
           </h3>
           <div className="mt-2.5 flex flex-wrap gap-1">
             {project.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-slate-200"
+                className="rounded-md border border-[#E5E7EB] bg-white/90 px-2 py-0.5 text-[10px] font-medium text-[#374151]"
               >
                 {tag}
               </span>
             ))}
             {project.tags.length > 3 && (
-              <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-slate-400">
+              <span className="rounded-md border border-[#E5E7EB] bg-white/80 px-2 py-0.5 text-[10px] font-medium text-[#6B7280]">
                 +{project.tags.length - 3}
               </span>
             )}
@@ -366,9 +366,9 @@ export default function SpinShutter({ projects = [] }) {
     <div className="w-full">
       {/* Top Status & Controls Bar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#4B5563]">
           <Aperture
-            className={`h-4 w-4 text-[#00f5d4] ${
+            className={`h-4 w-4 text-[#7A5C35] ${
               isOrbitPaused ? "" : "animate-spin"
             }`}
             style={{ animationDuration: "8s" }}
@@ -379,8 +379,8 @@ export default function SpinShutter({ projects = [] }) {
             onClick={() => setAutoOrbit((prev) => !prev)}
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] tracking-wider transition ${
               isOrbitPaused
-                ? "border-purple-400/35 bg-purple-500/15 text-purple-200 hover:border-purple-400/60"
-                : "border-cyan-400/35 bg-cyan-400/15 text-[#00f5d4] hover:border-cyan-400/60"
+                ? "border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B] hover:border-[#B89768]"
+                : "border-[#B89768]/45 bg-[#F5EFE3] text-[#7A5C35] hover:border-[#7A5C35]"
             }`}
           >
             {isOrbitPaused ? (
@@ -397,7 +397,7 @@ export default function SpinShutter({ projects = [] }) {
           </button>
         </div>
 
-        <p className="hidden text-xs text-slate-400 md:block">
+        <p className="hidden text-xs text-[#6B7280] md:block">
           Point at any direction to pull focus &bull; Click a card to inspect
         </p>
       </div>
@@ -407,7 +407,7 @@ export default function SpinShutter({ projects = [] }) {
         ref={stageRef}
         onPointerMove={handleStagePointerMove}
         onPointerLeave={handleStagePointerLeave}
-        className="relative hidden min-h-[600px] w-full items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-[#050816]/60 backdrop-blur-sm md:flex lg:min-h-[650px]"
+        className="relative hidden min-h-[600px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#111827]/10 bg-white/50 shadow-[inset_0_0_50px_rgba(184,151,104,0.06)] backdrop-blur-sm md:flex lg:min-h-[650px]"
       >
         {/* Optical Aperture Backdrop Rings */}
         <div
@@ -419,18 +419,18 @@ export default function SpinShutter({ projects = [] }) {
               width: radii.rx * 2.05,
               height: radii.ry * 2.05,
             }}
-            className="rounded-full border border-dashed border-cyan-400/20 shadow-[0_0_90px_rgba(0,245,212,0.06)]"
+            className="rounded-full border border-dashed border-[#B89768]/35"
           />
           <div
             style={{
               width: radii.rx * 1.45,
               height: radii.ry * 1.45,
             }}
-            className="absolute rounded-full border border-purple-400/15"
+            className="absolute rounded-full border border-[#111827]/10"
           />
           {/* Center Lens Core */}
-          <div className="absolute flex h-24 w-24 items-center justify-center rounded-full border border-cyan-400/25 bg-[#070d1f]/80 shadow-[0_0_50px_rgba(0,245,212,0.16)]">
-            <Aperture className="h-9 w-9 text-[#00f5d4]/70" />
+          <div className="absolute flex h-24 w-24 items-center justify-center rounded-full border border-[#B89768]/35 bg-[#FAF9F6]/90 shadow-[0_12px_36px_rgba(184,151,104,0.16)]">
+            <Aperture className="h-9 w-9 text-[#7A5C35]/75" />
           </div>
         </div>
 
@@ -473,7 +473,7 @@ export default function SpinShutter({ projects = [] }) {
               onClick={() => handleSelectProject(activeMobileProject)}
               className="cursor-pointer"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#050816]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#111827]/10 bg-[#F3F1EB]">
                 <Image
                   src={activeMobileProject.image}
                   alt={activeMobileProject.title}
@@ -481,32 +481,32 @@ export default function SpinShutter({ projects = [] }) {
                   sizes="100vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050816]/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/45 via-transparent to-transparent" />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-cyan-400/35 bg-[#050816]/85 px-2.5 py-0.5 text-[10px] font-bold text-[#00f5d4]">
+                  <span className="rounded-full border border-[#D8C7AE] bg-[#FAF9F6]/90 px-2.5 py-0.5 text-[10px] font-bold text-[#7A5C35]">
                     {activeMobileProject.category}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-[#050816]/85 px-2.5 py-0.5 text-[10px] text-slate-300">
+                  <span className="rounded-full border border-[#111827]/10 bg-[#FAF9F6]/90 px-2.5 py-0.5 text-[10px] text-[#1F2937]">
                     {activeMobileProject.date}
                   </span>
                 </div>
               </div>
 
               <div className="mt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#00f5d4]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A5C35]">
                   {activeMobileProject.role}
                 </p>
-                <h3 className="mt-1 text-lg font-extrabold text-slate-50">
+                <h3 className="mt-1 text-lg font-extrabold text-[#111827]">
                   {activeMobileProject.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300">
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
                   {activeMobileProject.description}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {activeMobileProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-slate-200"
+                      className="rounded-md border border-[#E5E7EB] bg-white px-2 py-0.5 text-[10px] font-medium text-[#374151]"
                     >
                       {tag}
                     </span>
@@ -517,7 +517,7 @@ export default function SpinShutter({ projects = [] }) {
           </AnimatePresence>
 
           {/* Mobile Controls */}
-          <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+          <div className="mt-5 flex items-center justify-between border-t border-[#111827]/10 pt-4">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -525,7 +525,7 @@ export default function SpinShutter({ projects = [] }) {
                 onClick={() =>
                   setMobileIndex((prev) => (prev - 1 + total) % total)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -533,7 +533,7 @@ export default function SpinShutter({ projects = [] }) {
                 type="button"
                 aria-label="Next project"
                 onClick={() => setMobileIndex((prev) => (prev + 1) % total)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#111827]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -542,7 +542,7 @@ export default function SpinShutter({ projects = [] }) {
             <button
               type="button"
               onClick={() => handleSelectProject(activeMobileProject)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00f5d4] to-sky-400 px-4 py-2 text-xs font-bold text-[#050816]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-[#FAF9F6]"
             >
               <Maximize2 className="h-3.5 w-3.5" />
               Open Details
@@ -570,8 +570,8 @@ export default function SpinShutter({ projects = [] }) {
               }}
               className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? "border-[#00f5d4]/70 bg-cyan-400/15 text-[#00f5d4] shadow-[0_0_16px_rgba(0,245,212,0.2)]"
-                  : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                  ? "border-[#111827] bg-[#111827] text-[#FAF9F6] shadow-sm"
+                  : "border-[#E5E7EB] bg-white/80 text-[#374151] hover:border-[#B89768] hover:text-[#111827]"
               }`}
             >
               {String(idx + 1).padStart(2, "0")}.{" "}
@@ -589,7 +589,7 @@ export default function SpinShutter({ projects = [] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#030612]/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/35 p-4 backdrop-blur-md"
           >
             <motion.div
               key={selectedProject.id}
@@ -605,14 +605,14 @@ export default function SpinShutter({ projects = [] }) {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#050816]/80 text-slate-300 transition hover:border-cyan-400/50 hover:text-white"
+                className="absolute top-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white/90 text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
               >
                 <X className="h-4 w-4" />
               </button>
 
               <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
                 {/* Preview Thumbnail */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#050816] lg:col-span-5">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#111827]/10 bg-[#F3F1EB] lg:col-span-5">
                   <Image
                     src={selectedProject.image}
                     alt={selectedProject.title}
@@ -620,12 +620,12 @@ export default function SpinShutter({ projects = [] }) {
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050816]/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/50 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 flex items-center gap-2">
-                    <span className="rounded-full border border-cyan-400/35 bg-[#050816]/85 px-3 py-1 text-[11px] font-semibold text-[#00f5d4]">
+                    <span className="rounded-full border border-[#D8C7AE] bg-[#FAF9F6]/90 px-3 py-1 text-[11px] font-semibold text-[#7A5C35]">
                       {selectedProject.category}
                     </span>
-                    <span className="rounded-full border border-white/15 bg-[#050816]/85 px-3 py-1 text-[11px] text-slate-300">
+                    <span className="rounded-full border border-[#111827]/10 bg-[#FAF9F6]/90 px-3 py-1 text-[11px] text-[#1F2937]">
                       {selectedProject.date}
                     </span>
                   </div>
@@ -633,13 +633,13 @@ export default function SpinShutter({ projects = [] }) {
 
                 {/* Details */}
                 <div className="lg:col-span-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00f5d4]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7A5C35]">
                     {selectedProject.role}
                   </p>
-                  <h3 className="mt-1.5 pr-8 text-2xl font-extrabold text-slate-50 sm:text-3xl">
+                  <h3 className="mt-1.5 pr-8 text-2xl font-extrabold text-[#111827] sm:text-3xl">
                     {selectedProject.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#374151] sm:text-base">
                     {selectedProject.description}
                   </p>
 
@@ -649,9 +649,9 @@ export default function SpinShutter({ projects = [] }) {
                         {selectedProject.highlights.map((item, idx) => (
                           <li
                             key={idx}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-slate-400 sm:text-sm"
+                            className="flex items-start gap-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm"
                           >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00f5d4]" />
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5C35]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -662,7 +662,7 @@ export default function SpinShutter({ projects = [] }) {
                     {selectedProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-slate-200"
+                        className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-medium text-[#1F2937]"
                       >
                         {tag}
                       </span>
@@ -670,7 +670,7 @@ export default function SpinShutter({ projects = [] }) {
                   </div>
 
                   {/* Working Action Buttons + Modal Track Nav */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#111827]/10 pt-5">
                     <div className="flex flex-wrap items-center gap-3">
                       {selectedProject.liveUrl &&
                       selectedProject.liveUrl !== "#" ? (
@@ -678,7 +678,7 @@ export default function SpinShutter({ projects = [] }) {
                           href={selectedProject.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00f5d4] to-sky-400 px-5 py-2.5 text-sm font-bold text-[#050816] shadow-[0_0_22px_rgba(0,245,212,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,245,212,0.48)]"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-semibold text-[#FAF9F6] shadow-[0_8px_22px_rgba(17,24,39,0.16)] transition hover:-translate-y-0.5 hover:bg-[#1F2937]"
                         >
                           <ExternalLink className="h-4 w-4" />
                           Live Demo
@@ -686,7 +686,7 @@ export default function SpinShutter({ projects = [] }) {
                       ) : (
                         <span
                           aria-disabled="true"
-                          className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-slate-500"
+                          className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-[#F3F1EB] px-5 py-2.5 text-sm font-semibold text-[#9CA3AF]"
                         >
                           <ExternalLink className="h-4 w-4" />
                           Demo Coming Soon
@@ -697,7 +697,7 @@ export default function SpinShutter({ projects = [] }) {
                         href={selectedProject.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:border-cyan-400/45 hover:bg-cyan-400/10 hover:text-[#00f5d4]"
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] transition hover:-translate-y-0.5 hover:border-[#B89768]"
                       >
                         <GitHubIcon className="h-4 w-4" />
                         GitHub
@@ -709,7 +709,7 @@ export default function SpinShutter({ projects = [] }) {
                         type="button"
                         onClick={() => stepSelected(-1)}
                         aria-label="Previous project in modal"
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition hover:border-cyan-400/45 hover:text-[#00f5d4]"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -717,7 +717,7 @@ export default function SpinShutter({ projects = [] }) {
                         type="button"
                         onClick={() => stepSelected(1)}
                         aria-label="Next project in modal"
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition hover:border-cyan-400/45 hover:text-[#00f5d4]"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] transition hover:border-[#B89768] hover:text-[#111827]"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>

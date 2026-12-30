@@ -71,12 +71,12 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} dark scroll-smooth`}
+      className={`${inter.variable} ${outfit.variable} scroll-smooth`}
     >
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="min-h-screen bg-[#050816] text-slate-100 antialiased selection:bg-[#00f5d4]/30 selection:text-[#00f5d4]">
+      <body className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased selection:bg-[#B89768]/25 selection:text-[#7A5C35]">
         <ScrollProgress />
         <CursorGlow />
         {children}

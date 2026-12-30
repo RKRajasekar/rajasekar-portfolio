@@ -12,7 +12,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/5 py-24 sm:py-28"
+      className="relative border-t border-[#111827]/8 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <DominoHeading
@@ -32,8 +32,8 @@ export default function About() {
           >
             <TiltCard maxTilt={7} className="glass-card overflow-hidden rounded-3xl p-6 sm:p-8">
               <div className="flex flex-col items-center text-center">
-                <div className="relative mb-6 rounded-full bg-gradient-to-tr from-[#00f5d4] via-sky-400 to-[#8b5cf6] p-[3px] shadow-[0_0_40px_rgba(0,245,212,0.28)]">
-                  <div className="relative h-48 w-48 overflow-hidden rounded-full bg-[#050816] sm:h-56 sm:w-56">
+                <div className="relative mb-6 rounded-full bg-gradient-to-tr from-[#B89768] via-[#E5D3B3] to-[#7A5C35] p-[3px] shadow-[0_14px_36px_rgba(122,92,53,0.18)]">
+                  <div className="relative h-48 w-48 overflow-hidden rounded-full bg-[#FAF9F6] sm:h-56 sm:w-56">
                     <Image
                       src={personalInfo.profileImage}
                       alt={personalInfo.name}
@@ -45,10 +45,10 @@ export default function About() {
                   </div>
                 </div>
 
-                <h3 className="text-2xl font-bold text-slate-50">
+                <h3 className="text-2xl font-bold text-[#111827]">
                   {personalInfo.name}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#00f5d4]">
+                <p className="mt-1 text-sm font-semibold text-[#7A5C35]">
                   {personalInfo.role}
                 </p>
 
@@ -56,12 +56,12 @@ export default function About() {
                   {personalInfo.highlights.map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-3"
+                      className="rounded-2xl border border-[#111827]/8 bg-[#FAF9F6]/80 p-3"
                     >
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                         {item.label}
                       </p>
-                      <p className="mt-1 text-xs font-bold text-slate-100 sm:text-sm">
+                      <p className="mt-1 text-xs font-bold text-[#111827] sm:text-sm">
                         {item.value}
                       </p>
                     </div>
@@ -71,7 +71,7 @@ export default function About() {
                 <a
                   href={personalInfo.resumePath}
                   download={personalInfo.resumeFileName}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-[#00f5d4] transition hover:bg-cyan-400/20"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#111827] px-5 py-3 text-sm font-semibold text-[#FAF9F6] shadow-[0_8px_22px_rgba(17,24,39,0.14)] transition hover:-translate-y-0.5 hover:bg-[#1F2937]"
                 >
                   <Download className="h-4 w-4" />
                   Download Resume PDF
@@ -89,11 +89,11 @@ export default function About() {
             className="space-y-7 lg:col-span-7"
           >
             <div className="glass-card rounded-3xl p-6 sm:p-8">
-              <div className="mb-4 flex items-center gap-2.5 text-lg font-bold text-slate-50">
-                <Code2 className="h-5 w-5 text-[#00f5d4]" />
+              <div className="mb-4 flex items-center gap-2.5 text-lg font-bold text-[#111827]">
+                <Code2 className="h-5 w-5 text-[#7A5C35]" />
                 <span>Career Objective &amp; Bio</span>
               </div>
-              <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <div className="space-y-4 text-sm leading-relaxed text-[#374151] sm:text-base">
                 {personalInfo.aboutParagraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -102,31 +102,31 @@ export default function About() {
 
             {/* Academic Snapshot */}
             <div className="glass-card flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/15 text-purple-300">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#D4D8CE] bg-[#E6E8E2] text-[#3B483B]">
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
-                <h4 className="text-base font-bold text-slate-100">
+                <h4 className="text-base font-bold text-[#111827]">
                   Bachelor of Engineering — Computer Science &amp; Engineering
                 </h4>
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-[#4B5563]">
                   Ponjesly College of Engineering • 2022 – 2026 •{" "}
-                  <span className="font-semibold text-[#00f5d4]">CGPA: 8.0</span>
+                  <span className="font-semibold text-[#7A5C35]">CGPA: 8.0</span>
                 </p>
               </div>
             </div>
 
             {/* Key Strengths */}
             <div>
-              <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
-                <Sparkles className="h-4 w-4 text-[#00f5d4]" />
+              <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#374151]">
+                <Sparkles className="h-4 w-4 text-[#7A5C35]" />
                 Core Strengths
               </div>
               <div className="flex flex-wrap gap-2.5">
                 {personalInfo.strengths.map((strength) => (
                   <span
                     key={strength}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-[#00f5d4] sm:text-sm"
+                    className="rounded-full border border-[#E5E7EB] bg-white/80 px-3.5 py-1.5 text-xs font-medium text-[#1F2937] transition hover:border-[#B89768] hover:bg-[#F4EFE4] hover:text-[#111827] sm:text-sm"
                   >
                     {strength}
                   </span>

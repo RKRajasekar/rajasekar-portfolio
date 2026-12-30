@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, Menu, X, Sparkles } from "lucide-react";
+import { Download, Menu, X, ArrowUpRight } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 
 const navLinks = [
@@ -57,7 +57,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "glass-nav py-3 shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          ? "glass-nav py-3 shadow-[0_6px_28px_rgba(17,24,39,0.06)]"
           : "bg-transparent py-5"
       }`}
     >
@@ -66,9 +66,9 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, "#home")}
-          className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-50"
+          className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#111827]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-gradient-to-br from-[#00f5d4]/20 to-[#8b5cf6]/20 text-sm font-black text-[#00f5d4] shadow-[0_0_20px_rgba(0,245,212,0.2)] transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111827] text-xs font-black tracking-wider text-[#FAF9F6] shadow-[0_6px_18px_rgba(17,24,39,0.16)] transition-transform duration-300 group-hover:scale-105">
             {personalInfo.shortLogo}
           </span>
           <span className="hidden sm:inline">
@@ -77,7 +77,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-slate-900/45 px-2 py-1.5 backdrop-blur-md md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-[#111827]/10 bg-white/70 px-2 py-1.5 shadow-[0_4px_20px_rgba(17,24,39,0.04)] backdrop-blur-md md:flex">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace("#", "");
             return (
@@ -87,15 +87,15 @@ export default function Navbar() {
                 onClick={(e) => handleLinkClick(e, link.href)}
                 className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? "text-[#00f5d4]"
-                    : "text-slate-300 hover:text-white"
+                    ? "text-[#111827] font-semibold"
+                    : "text-[#374151] hover:text-[#111827]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-cyan-400/25 bg-cyan-400/10"
+                    className="absolute inset-0 -z-10 rounded-full border border-[#B89768]/35 bg-[#F3EFE6]"
                   />
                 )}
                 {link.label}
@@ -109,7 +109,7 @@ export default function Navbar() {
           <a
             href={personalInfo.resumePath}
             download={personalInfo.resumeFileName}
-            className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#00f5d4] to-sky-400 px-4 py-2 text-sm font-bold text-[#050816] shadow-[0_0_22px_rgba(0,245,212,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(0,245,212,0.55)] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-sm font-semibold text-[#FAF9F6] shadow-[0_8px_22px_rgba(17,24,39,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1F2937] sm:inline-flex"
           >
             <Download className="h-4 w-4" />
             Download Resume
@@ -119,7 +119,7 @@ export default function Navbar() {
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-slate-900/60 text-slate-200 backdrop-blur-md transition hover:border-cyan-400/40 hover:text-[#00f5d4] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white/80 text-[#111827] backdrop-blur-md transition hover:border-[#B89768] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -134,7 +134,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-white/10 bg-[#050816]/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-[#111827]/10 bg-[#FAF9F6]/95 backdrop-blur-xl md:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5">
               {navLinks.map((link) => (
@@ -142,16 +142,16 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className="flex items-center justify-between rounded-xl border border-transparent px-4 py-3 text-base font-medium text-slate-200 transition hover:border-cyan-400/20 hover:bg-white/5 hover:text-[#00f5d4]"
+                  className="flex items-center justify-between rounded-xl border border-transparent px-4 py-3 text-base font-medium text-[#1F2937] transition hover:border-[#E5E7EB] hover:bg-white/70 hover:text-[#111827]"
                 >
                   <span>{link.label}</span>
-                  <Sparkles className="h-3.5 w-3.5 opacity-40" />
+                  <ArrowUpRight className="h-4 w-4 text-[#9CA3AF]" />
                 </a>
               ))}
               <a
                 href={personalInfo.resumePath}
                 download={personalInfo.resumeFileName}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00f5d4] to-sky-400 px-5 py-3 text-sm font-bold text-[#050816] shadow-[0_0_20px_rgba(0,245,212,0.3)]"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#111827] px-5 py-3 text-sm font-semibold text-[#FAF9F6] shadow-[0_8px_20px_rgba(17,24,39,0.16)]"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
